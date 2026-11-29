@@ -3,5 +3,16 @@
   "result/phase-2-cost-analysis/policies.csv": "e3a9a2cc51b80c3e660653ee7cc412e25c6d5fddb37adef8ff0cfc8489385b6e",
   "result/project-report.md": "98e9397e3f839dc509c15c177369fb1d85cb682da4ca8b5276b07d8da38a54f9",
   "code/build_presentation.py": "4c53a1f828f300c0ea0980eb3513646055754388f46708bd1f7788e3103cfe24",
-  "code/render_presentation.swift": "58b0946209b73dd933f4991f5d29611889e1426b7a6d07da061789f133d3af2b"
+  "code/render_presentation.swift": "181952b7de7c844dae3259ff0a0f32991191b965e6750b3c5fefce2b65cfaf20",
+  "code/update_presentation_for_test.py": "a3915f1a24560eabb27183a1da75cd662c8eac6e50133fbcd3d5a183572262d9",
+  "result/presentation/english-transcript.md": "c4c24b47001876c478987ae6d07920c1b00f02162cc5e092e5a35962935c6178",
+  "result/test-final/report.md": "d2cd11facbd2debb0da237f372465b41edc73107923b8ced46a7013090d61dfa",
+  "result/test-final/metrics.csv": "933fd744c61ba6fbcee96e6a9970dda9d3bee581ead2a17021bf8af5a72d532c",
+  "result/test-final/costs.csv": "85caaf25e7b160914d963e1aa2d66de6f3ffa3f5da79756be7c9a5bbdd71057d",
+  "result/test-final/bootstrap_intervals.csv": "182c5fbbf01a536ec3bb85c62f985e9a90d79e9457773247b74cd0e4edb4aa63",
+  "result/test-final/net_benefit.csv": "48e6126d8bae844f2d4b3a29b512195b1d3692f75290b1a6dde967190913f26f",
+  "result/test-final/figures/01_validation_vs_test.png": "90cfbfa324185ddae25e098743a23526b6afc4d584085bde365e34e817002909",
+  "result/test-final/figures/02_class_quality_and_fallback_errors.png": "28f8321ddf2038df7e40d7ff764ea4fb987ae7af4c10f213b629eb6b9afcf745",
+  "result/test-final/figures/03_cost_accuracy_and_components.png": "f9ca635763ac010e82e989b673e1dc2c1d4bc8fc2b0591bc1c78e2f00ab86201",
+  "result/test-final/figures/04_payback_and_error_loss.png": "65cacbe7cef363e5240ed46071fc56e330facddf98077168945e89b7533cd712"
 }

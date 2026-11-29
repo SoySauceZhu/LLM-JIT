@@ -1,18 +1,18 @@
 # LLM-JIT 演示讲解稿
 
-这份演示把模型训练、置信度回退和部署经济性串成一个问题：积累 Teacher 标签后，什么时候值得把未来请求交给 Student？正文为第 1–13 页，建议用约 15 分钟；第 14–17 页用于答辩补充。英文幻灯片的备注中也保存了中文讲解和数据来源。
+正文 15 页。英文逐字稿以约 9 分 30 秒为目标。第 16–20 页用于答辩补充。
 
-核心结论是：在 GPU $0.50/小时、服务占用率 100%、Teacher 无缓存、各模型就绪后处理 5,000 条未来请求的假设下，BGE + LR n9000、阈值 0.68 的观察准确率与 Teacher 同为 78.58%，预计计算费用节省 79.65%。这来自 1,013 条验证样本的回顾性分析，并未证明上线非劣效。
+最终 Test 中，BGE+LR n9000 的 0.68 门控准确率为 78.75%，Teacher 为 79.45%。以 Test 请求分布外推 5,000 条时，预计计算费用节省 79.19%，Student 就绪后约 25 条回本。0.60 门控预计节省 85.67%，23 条回本。
 
 ## 逐页解释
 
 ### 01 Just-in-time distillation for text classification
 
-本报告回答一个部署问题：随着 Teacher 标签积累，何时训练 Student、如何回退，才能兼顾质量和收益。核心结果是 BGE + LR 在当前价格假设下具有明显经济优势，但门控阈值仍需要独立验证。
+本报告回答一个部署问题：随着 Teacher 标签积累，何时训练 Student、如何回退，才能兼顾质量和收益。核心结果是 BGE + LR 在当前价格假设下具有明显经济优势，两档 LR 门控在最终 Test 的成本外推中仍有明显优势。
 
 ### 02 Earlier requests train a Student for future traffic
 
-我们用 2024 年的房贷投诉模拟同一热点持续到达。1 至 9 月有 9,159 条历史请求，其中 9,155 条 Teacher 标签有效。每个 n 从相同基座独立训练，再在相同的 1,013 条 10 月验证样本上评价。成本比较从各模型就绪后开始，各服务未来 5,000 条，不是所有模型共享一个含等待期的 5,000 条流。11 至 12 月的 2,024 条 Test 尚未用于最终 Student 评估。
+我们用 2024 年的房贷投诉模拟同一热点持续到达。1 至 9 月有 9,159 条历史请求，其中 9,155 条 Teacher 标签有效。每个 n 从相同基座独立训练，再在相同的 1,013 条 10 月验证样本上评价。成本比较从各模型就绪后开始，各服务未来 5,000 条，不是所有模型共享一个含等待期的 5,000 条流。11 至 12 月的 2,024 条 Test 用于最终评价，使用事先固定的 Student 和门控阈值。
 
 ### 03 Two deployment candidates, one quality comparator
 
@@ -26,9 +26,9 @@
 
 Macro-F1 对五类等权，能揭示多数类准确率掩盖的问题。质量门槛设为 Teacher 的 Macro-F1 减 0.02，即 0.6633。现有纯模型配置都未达标。右图是一致率，回答的是是否复制 Teacher，而不是是否匹配 CFPB 标签。Teacher 自身与参考标签有分歧，因此一致率增加不一定带来准确率增加。
 
-### 06 GPU occupancy and API tokens share a dollar scale
+### 06 GPU hourly rate and Teacher token pricing
 
-GPU 成本采用实例占用时间，而非瞬时 GPU 利用率。主场景每小时 0.50 美元，服务占用率 100%，Teacher 输入无缓存。训练准备、加载、训练、保存和一次验证计入固定投入。Gemma3 的门控当前还要独立计算一次置信度，BGE 的概率则已包含在推理中。Teacher 使用每条实际 Token 和重试计费。5,000 条未来请求是按验证分布外推，不是新增实测数据。
+实验在 NVIDIA Quadro RTX 6000（Turing、24 GB）上测量用时。我们按同型号单卡整机报价给用时定价。centron 的 GPU 为 €0.2764/h，加 8 vCPU（8 × €0.0023）、32 GB RAM（32 × €0.0026）和 640 GB SSD（640 × €0.00007），合计 €0.4228/h。按 ECB 2026-11-27 的汇率 1.0957 美元/欧元，折算为税前 $0.4633/h，向上取整到 $0.50/h 作为主场景。Akamai 同型号和配置的 $1.50/h 用于高价情景。GPU 报价核对于 2026-11-29。用实测占用秒数乘小时价并除以 3,600 得到 GPU 成本。这是实例占用时间分摊，centron 按已启动的整小时计费，实际预算要再核对计费规则和空闲时间。Teacher 按归档 token 用量（含重试）计费，输入不计缓存。
 
 ### 07 Frozen embeddings need much less upfront investment
 
@@ -42,52 +42,55 @@ GPU 成本采用实例占用时间，而非瞬时 GPU 利用率。主场景每�
 
 每条曲线从 Student 就绪后开始，起点是固定费用的负值。阈值选取每个节点中满足 F1 门槛的最低费用策略。Gemma3 n2000 约 1,682 条回本，n9000 约 5,948 条，超过本场景 5,000 条热点。BGE 这些节点回本仅需 11 至 23 条。所有节点获得同样 5,000 条未来服务机会；等待数据积累的机会成本没有混进该比较。
 
-### 10 BGE with fallback matches observed Teacher accuracy
+### 10 BGE .68 matches Teacher accuracy on Validation
 
 这是核心比较图。横轴是包含固定投入的总费用，纵轴是参考准确率。空心点为无门控，实心点为门控。BGE n9000 阈值 0.60 是满足 F1 门槛的最低费用策略，节省 85.58%，但准确率比 Teacher 低约 1.09 个百分点。提高到 0.68 后，观察准确率与 Teacher 同为 78.58%，仍节省 79.65%。灰线是全部候选中的准确率成本 Pareto 前沿，不表示连续中间点都是实测策略。
 
-### 11 Error losses change the preferred threshold
+### 11 Validation suggests a trade-off in error costs
 
-净收益等于 Teacher 计算费用减策略费用，再减去新增错误数量乘每次错误损失。Teacher 的错误也计入基线。左图放大低损失区间，BGE 0.60、0.64、0.68 之间发生切换。右图显示高损失时 Gemma3 n1000 阈值 0.96 的点估计会胜出，但只依据验证集比 Teacher 多答对 3 条。配对准确率差区间跨过零，不能把高损失放大的收益当成已证实的生产收益。
+净收益等于 Teacher 计算费用减策略费用，再减去新增错误数量乘每次错误损失。Teacher 的错误也计入基线。左图放大低损失区间，BGE 0.60、0.64、0.68 之间发生切换。右图显示高损失时 Gemma3 n1000 阈值 0.96 的点估计会胜出，但只依据验证集比 Teacher 多答对 3 条。最终 Test 上，Gemma 门控比 Teacher 少判对 4 条，见第 13–15 页。配对准确率差区间跨过零，不能把高损失放大的收益当成已证实的生产收益。
 
-### 12 The deployment choice depends on the quality objective
+### 12 Frozen policies on the November–December Test
 
-在本次假设下，若目标是在 F1 达标条件下最低计算费用，选择 BGE n9000、阈值 0.60。若希望验证准确率达到 Teacher，则阈值 0.68 更有代表性。若只看纯模型质量，Qwen3 表现最强，但它不能因为质量好就自动成为经济最优。高错误损失的最优策略需独立验证。我们最终交付的是带条件的选择规则，而不是一个所有场景都最好模型。
+10 月 Validation 选定两个 Student 和三档门控后，固定 Gemma3 n1000、阈值 0.96，以及 BGE+LR n9000、阈值 0.60 与 0.68。11–12 月的 2,024 条 Test 按时间留出。两份模型各推理三遍，第 0 遍用于质量，三遍用于计时。Teacher 使用已归档输出。纯 BGE+LR 与纯 Gemma3 的准确率分别为 76.14% 和 67.64%。跨月份看，Teacher 和三个门控方案的准确率点估计均上升，Macro-F1 均下降。
 
-### 13 Independent testing is the next decision point
+### 13 BGE + LR .68 saves 79% at 5,000 requests
 
-已有的实验足以支持两阶段分析，但部署前还需冻结模型和阈值，在 2,024 条 Test 上评价。验证集同时用于模型和阈值搜索，因此存在选择偏差。5,000 条未来请求是分布外推，未发生实际线上运行。GPU 单价、服务占用率和错误损失都要用真实业务数据替换。答辩时可以强调这些边界是结论的适用条件，不影响已完成训练与回放的可复现性。
+最终 Test 中，Teacher 准确率 79.45%。BGE+LR 门控 0.68 为 78.75%，差 -0.69 个百分点，配对 Bootstrap 95% 区间为 -1.68 to +0.30 pp。Gemma 门控最接近 Teacher，但 76.33% 请求由 Teacher 完成，在 5,000 条时预计费用比 Teacher 高 1.84%。两档 BGE+LR 均有显著的账面成本下降。图中纵轴使用实测 Test 准确率，横轴把 Test 的计时、Token 和路由外推到 5,000 条。
 
-### 14 Minority classes explain part of the quality gap
+### 14 BGE + LR pays back after 23–25 requests
+
+回本请求数从 Student 就绪后开始，按固定费用除以每条边际节省并向上取整。BGE+LR 两档分别需要 23 和 25 条，Gemma3 需要 6,041 条。示例中，同一热点方案每秒实际完成 50 条适用请求，对应 BGE+LR 约 0.46–0.50 秒。这个换算从就绪后起算，实际吞吐还受到批处理、硬件容量和 Teacher 回退影响。积累训练样本与训练上线耗时应加在前面。右图将分类错误损失计入净收益。沿用计时与回退，仅将 GPU 价格改为 $1.50/h 时，BGE+LR 0.68 在 5,000 条下仍估计节省 76.22%，75 条回本。主图按占用时间分摊，实际账单还应考虑云厂商的整小时计费和空闲时间。
+
+### 15 Test results for deployment decisions
+
+用相同口径比较 Teacher 和三项冻结策略。Gemma3 的准确率差最小，但在这一请求量下没有计算费用优势。错误损失取每次 0.01 美元时，BGE+LR 0.68 相对 Teacher 的净收益点估计为 0.276 美元，高于 0.60 的 0.055 美元。两档 LR 的点估计在每次错误约 0.0019 美元时相交。上线前测量的是实际热点吞吐、Teacher 回退延迟、GPU 占用率和错误损失；这些量决定计算费用优势是否转化为业务收益。
+
+### 16 Minority classes explain part of the quality gap
 
 B 类和 E 类样本少，各模型这些类别的召回率明显偏低。C 类占验证集 55.48%，仅预测 C 就有看似不错的准确率，但 Macro-F1 很低。表中每个 Student 选择标准曲线的最高准确率节点，不能混称是所有类别都最好的节点。
 
-### 15 High confidence does not guarantee correctness
+### 17 High confidence does not guarantee correctness
 
 这里用 Gemma3 n9000 首 Token 五选一结果做诊断，与主经济分析的严格生成口径区分。最高置信组平均置信度 98.80%，实际参考准确率 87.80%。还存在 29 条严格生成空回复，其五类内概率却在 80.55% 至 91.38%，因为五个标签在完整词表里的概率总和很低。这个结果解释了为什么置信度筛选有用，但不能直接当正确概率，也不能自动处理输出失败。
 
-### 16 Training triggers occur at different stream positions
+### 18 Training triggers occur at different stream positions
 
 这页对应最初的手绘图。训练前所有请求由 Teacher 处理，所以相对 Teacher 净节省是零。达到前缀时扣除固定投入，然后按单位节省开始累积。横轴以有效训练标签数 n 标出触发节点，再追加各自未来请求数，不是实际历史请求编号，每条线都再向右延伸 5,000。不同线的终点不是同一个全局请求时刻，训练期间新增到达量未建模。
 
-### 17 Idle capacity and cached API inputs reduce savings
+### 19 Idle capacity and cached API inputs reduce savings
 
 同一模型的经济结果依赖资源付费方式。如果 GPU 长时间闲置却持续计费，应把活跃服务时间按占用率放大。另一方面 Teacher 缓存命中降低输入 API 单价，也会压缩 Student 价值。图中固定 BGE n9000、阈值 0.68，每条曲线改变缓存比例，横轴改变服务占用率。这里的缓存比例是假设，因为历史用量没有提供真实缓存命中字段。
 
-## 答辩时需要区分的四个概念
+### 20 What Teacher fallback changes on Test
 
-- **Accuracy 和 Agreement**：前者对 CFPB 参考标签，后者对 Teacher。Teacher 有错误，所以两个目标并不一致。
-- **纯 Student 和混合系统**：门控后达到 Teacher 的观察准确率，包含了 Teacher 对低置信请求的直接接管。
-- **实测和推算**：训练、推理、标签、Token 和补测时间有归档；未来 5,000 条的成本和错误数量由验证分布外推。
-- **回本和净收益**：回本曲线只考虑计算费用；净收益另计双方的分类错误损失。
+LR 阈值从 0.60 提到 0.68 后，多回退 117 条。其中 26 条修复 Student 错误，15 条覆盖 Student 原来的正确答案，净增 11 条正确分类。五类 F1 中，B 类表现最弱。类别指标和混淆矩阵可用于评估不同类型错误的损失。
 
-## 关键数字速查
+## 关键数字
 
-| 策略 | Accuracy | Macro-F1 | 5,000 条总费用 | 节省 |
-|---|---:|---:|---:|---:|
-| 全部 Teacher | 78.58% | 0.6833 | $0.7704 | 0% |
-| BGE n9000，阈值 0.60 | 77.49% | 0.6638 | $0.1111 | 85.58% |
-| BGE n9000，阈值 0.68 | 78.58% | 0.6856 | $0.1567 | 79.65% |
-| Gemma3 n2000，阈值 0.73 | 77.99% | 0.6642 | $0.4830 | 37.30% |
+- Always Teacher  ·  Accuracy 79.45%  ·  F1 0.6595  ·  $0.7852
+- BGE + LR .60  ·  Accuracy 78.21%  ·  F1 0.6393  ·  $0.1125
+- BGE + LR .68  ·  Accuracy 78.75%  ·  F1 0.6455  ·  $0.1634
+- Gemma3 .96  ·  Accuracy 79.25%  ·  F1 0.6561  ·  $0.7997
 
-完整证据见 [项目综合报告](../project-report.md) 和 [第二阶段成本报告](../phase-2-cost-analysis/report.md)。参考演示仅用于视觉风格，未沿用其中的 AG News、Gemini、三种请求顺序或独立门控校准协议。价格采用 2026 年 11 月 27 日快照。
+完整数据见[最终 Test 报告](../test-final/report.md)与[第二阶段成本报告](../phase-2-cost-analysis/report.md)。

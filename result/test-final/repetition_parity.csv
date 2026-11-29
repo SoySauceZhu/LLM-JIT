@@ -1,0 +1,7 @@
+model,rep,label_mismatches_vs_rep0,max_confidence_difference,gemma_quality_route_changes,bge_cost_route_changes,bge_balanced_route_changes
+gemma,0,0,0.0,0,,
+gemma,1,0,0.0,0,,
+gemma,2,0,0.0,0,,
+bge,0,0,0.0,,0,0
+bge,1,0,0.0,,0,0
+bge,2,0,0.0,,0,0

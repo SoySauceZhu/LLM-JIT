@@ -8,11 +8,13 @@ The default pairing is **DeepSeek V4.1 Flash 1017 Teacher → Gemma 3 270M IT St
 
 [项目综合报告：蒸馏实验与成本收益](result/project-report.md)以摘要、10 个章节和附录串联两个阶段，覆盖完整训练与推理实验、三类 Student 的学习曲线、Teacher 对比、置信度回退、5,000 条未来请求的回本与错误损失分析，并给出适用条件和部署建议。
 
-[演示 PPT](result/presentation/LLM-JIT-Presentation.pptx)与 [PDF 演示版](result/presentation/LLM-JIT-Presentation.pdf)包含 13 页正文和 4 页答辩备用页；配套 [中文讲解稿 PDF](result/presentation/presentation-guide.pdf)与 [Markdown](result/presentation/presentation-guide.md)。英文演示采用参考稿的浅色背景、蓝绿图表和侧栏解读风格，使用本项目实验结果。
+[演示 PPT](result/presentation/LLM-JIT-Presentation.pptx)与 [PDF 演示版](result/presentation/LLM-JIT-Presentation.pdf)包含 15 页正文和 5 页答辩备用页。配套 [英文逐字稿](result/presentation/english-transcript.md)约 9 分 30 秒，并已加入演讲者备注。另有 [中文讲解稿 PDF](result/presentation/presentation-guide.pdf)和 [Markdown](result/presentation/presentation-guide.md)。
 
 [第一阶段分类与蒸馏实验结果](result/phase-1-results.md)汇总 Teacher 全量推理、Student 训练与验证、置信度回退，以及第二阶段成本分析所需的归档数据。
 
 [第二阶段成本与收益分析](result/phase-2-cost-analysis/report.md)基于 Quadro RTX 6000 实测时间和 Teacher Token 用量，比较部署后 5,000 条请求的训练投入、回本、门控成本与分类错误损失；附完整数据、单请求复验和可用于 PPT 的图表。
+
+[最终 Test 实验报告](result/test-final/report.md)记录预先在 Validation 选定的 Gemma3 与 BGE+LR 方案在 2,024 条时间留出请求上的表现，包括 Teacher 对照、门控回退、配对 Bootstrap、实测推理耗时和未来 5,000 条成本外推。报告链接冻结协议、逐条记录、汇总数据和四组图表。
 
 ## Environment
 
@@ -289,6 +291,7 @@ The script writes threshold metrics, routing counts, per-request hybrid validati
 | `code/student_baseline.py` | Student inference, resume, Teacher pairing and scoring |
 | `code/student_lora.py` | History-only completion SFT, target token audit and PEFT adapter export |
 | `code/student_embedding_lr.py` | BGE embeddings, LR checkpoints, validation probabilities and fallback replay |
+| `code/evaluate_frozen_test.py` / `code/frozen_test_report.py` | Frozen held-out inference, resumable records, paired statistics and cost reporting |
 | `code/evaluation.py` / `code/run_store.py` | Metrics, raw attempt ledger, locking and atomic exports |
 
 Run offline checks without API calls or model downloads:

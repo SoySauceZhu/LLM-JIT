@@ -1,0 +1,65 @@
+{
+  "complete": true,
+  "test_cases": 2024,
+  "complete_predictions": 12144,
+  "models": 2,
+  "repetitions": 3,
+  "source_hashes_verified": 49,
+  "independent_sklearn_metrics_match": true,
+  "per_case_cost_reconciliation": true,
+  "break_even_boundaries_verified": true,
+  "protocol_sha256": "2c005303bf046bf20c18faf589d6b9cf0fc87a3792cfe6f2c2210153cbd54087",
+  "ledger_sha256": "08897a78dbd0976d097083b5709df6174039de9b4b1fa2dea7552c3d5a8db41e",
+  "analysis_code_sha256": "0de9bf4b572f04a28760a4f84ccad9cb44d3c4a973b8cd979d1a39a6c15b4f6e",
+  "analysis_numpy": "2.5.5",
+  "quality_rep": 0,
+  "repetition_parity": [
+    {
+      "model": "gemma",
+      "rep": 0,
+      "label_mismatches_vs_rep0": 0,
+      "max_confidence_difference": 0.0,
+      "gemma_quality_route_changes": 0
+    },
+    {
+      "model": "gemma",
+      "rep": 1,
+      "label_mismatches_vs_rep0": 0,
+      "max_confidence_difference": 0.0,
+      "gemma_quality_route_changes": 0
+    },
+    {
+      "model": "gemma",
+      "rep": 2,
+      "label_mismatches_vs_rep0": 0,
+      "max_confidence_difference": 0.0,
+      "gemma_quality_route_changes": 0
+    },
+    {
+      "model": "bge",
+      "rep": 0,
+      "label_mismatches_vs_rep0": 0,
+      "max_confidence_difference": 0.0,
+      "bge_cost_route_changes": 0,
+      "bge_balanced_route_changes": 0
+    },
+    {
+      "model": "bge",
+      "rep": 1,
+      "label_mismatches_vs_rep0": 0,
+      "max_confidence_difference": 0.0,
+      "bge_cost_route_changes": 0,
+      "bge_balanced_route_changes": 0
+    },
+    {
+      "model": "bge",
+      "rep": 2,
+      "label_mismatches_vs_rep0": 0,
+      "max_confidence_difference": 0.0,
+      "bge_cost_route_changes": 0,
+      "bge_balanced_route_changes": 0
+    }
+  ],
+  "no_test_threshold_search": true,
+  "measured_research_gpu_stage_seconds": 942.8283160584979
+}

@@ -88,6 +88,11 @@ class SlideView:NSView {
    if type=="text" {text(o["text"] as! String,CGRect(x:num(o,"x"),y:num(o,"y"),w:num(o,"w"),h:num(o,"h")),num(o,"size"),o["color"] as! String,o["bold"] as! Bool,o["align"] as! String)}
    else if type=="line" {drawLine(num(o,"x"),num(o,"y"),num(o,"w"),num(o,"h"),o["color"] as! String,num(o,"width"),o["dash"] as! Bool)}
    else if type=="chart" {drawChart(o)}
+   else if type=="image" {
+    let asset=root+"/"+(o["path"] as! String)
+    guard let image=NSImage(contentsOfFile:asset) else {warnings.append("Missing image \(asset)");continue}
+    image.draw(in:CGRect(x:num(o,"x"),y:num(o,"y"),w:num(o,"w"),h:num(o,"h")),from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
+   }
    else if type=="table" {
     let widths=(o["widths"] as! [NSNumber]).map{CGFloat($0.doubleValue)}
     for (ri,row) in (o["rows"] as! [[String]]).enumerated() {
@@ -115,19 +120,19 @@ struct Block {var value:String;var size:CGFloat;var bold:Bool;var color:String;v
 var blocks:[Block]=[]
 func block(_ str:String,_ size:CGFloat=11,_ bold:Bool=false,_ col:String="16343F",_ space:CGFloat=10){blocks.append(Block(value:str,size:size,bold:bold,color:col,space:space))}
 block("LLM-JIT 演示讲解稿",24,true)
-block("正文 13 页，建议约 15 分钟。第 14–17 页用于答辩补充。",12,false,"4D6874")
-block("核心结论",15,true)
-block("在 GPU $0.50/小时、服务占用率 100%、Teacher 输入无缓存、每个 Student 就绪后处理 5,000 条未来请求的假设下，BGE + LR n9000、阈值 0.68 的观察准确率与 Teacher 同为 78.58%，预计计算费用节省 79.65%。这来自 1,013 条验证样本的回顾性分析，尚未证明上线非劣效。")
+let guideData=obj["guide"] as? [String:String]
+if let scope=guideData?["scope"] {block(scope,12,false,"4D6874")}
+if let summary=guideData?["summary"] {block("最终 Test 结果",15,true);block(summary)}
 for (i,s) in slides.enumerated() {
  let title=(s["title"] as! String).isEmpty ? "Just-in-time distillation for text classification":s["title"] as! String
  block(String(format:"%02d  ",i+1)+title,13,true)
  block((s["notes"] as! String).components(separatedBy:"\n\nSources:")[0])
 }
-block("答辩时需要区分的四个概念",15,true)
-block("Accuracy 对 CFPB 参考标签，Agreement 对 Teacher。纯 Student 与带 Teacher 回退的混合系统是不同评价对象。训练和推理有实测记录，未来 5,000 条成本与错误数量由验证分布外推。回本曲线只考虑计算费用，净收益另计双方错误损失。")
-block("关键数字",15,true)
-block("全部 Teacher：Accuracy 78.58%，F1 0.6833，费用 $0.7704。\nBGE n9000，阈值 0.60：Accuracy 77.49%，F1 0.6638，费用 $0.1111，节省 85.58%。\nBGE n9000，阈值 0.68：Accuracy 78.58%，F1 0.6856，费用 $0.1567，节省 79.65%。\nGemma3 n2000，阈值 0.73：Accuracy 77.99%，F1 0.6642，费用 $0.4830，节省 37.30%。")
-block("完整证据：result/project-report.md 与 result/phase-2-cost-analysis/report.md。价格采用 2026 年 11 月 27 日快照。参考演示仅用于视觉风格，未沿用其中的数据、模型或实验协议。",10,false,"4D6874")
+if let numbers=guideData?["key_numbers"] {
+ block("最终 Test 与未来 5,000 条请求",15,true)
+ block(numbers)
+ block("完整实验见 result/test-final/report.md。Validation 成本曲线见 result/phase-2-cost-analysis/report.md。",10,false,"4D6874")
+}
 var pages:[[(Block,CGFloat,CGFloat)]]=[[]];var y:CGFloat=47
 for (i,b) in blocks.enumerated() {
  let a=attrs(b.size,b.color,b.bold,"left",true)

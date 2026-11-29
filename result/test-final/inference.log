@@ -1,0 +1,236 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1773, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 684, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1483, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 498, in cached_files
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 997, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1148, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1773, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/LLM-JIT-test-final/code/evaluate_frozen_test.py", line 349, in <module>
+    main()
+  File "/home/ubuntu/LLM-JIT-test-final/code/evaluate_frozen_test.py", line 342, in main
+    infer(args.output, args.model)
+  File "/home/ubuntu/LLM-JIT-test-final/code/evaluate_frozen_test.py", line 231, in infer
+    enc = Encoder()
+          ^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/code/benchmark_costs.py", line 60, in __init__
+    self.tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 688, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 629, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 670, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py", line 725, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/LLM-JIT-test-final/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 498, in cached_files
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+[1mBertModel LOAD REPORT[0m from: BAAI/bge-small-en-v1.5
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+bge rep=0 100/2024
+bge rep=0 200/2024
+bge rep=0 300/2024
+bge rep=0 400/2024
+bge rep=0 500/2024
+bge rep=0 600/2024
+bge rep=0 700/2024
+bge rep=0 800/2024
+bge rep=0 900/2024
+bge rep=0 1000/2024
+bge rep=0 1100/2024
+bge rep=0 1200/2024
+bge rep=0 1300/2024
+bge rep=0 1400/2024
+bge rep=0 1500/2024
+bge rep=0 1600/2024
+bge rep=0 1700/2024
+bge rep=0 1800/2024
+bge rep=0 1900/2024
+bge rep=0 2000/2024
+bge rep=0 2024/2024
+[1mBertModel LOAD REPORT[0m from: BAAI/bge-small-en-v1.5
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+bge rep=1 100/2024
+bge rep=1 200/2024
+bge rep=1 300/2024
+bge rep=1 400/2024
+bge rep=1 500/2024
+bge rep=1 600/2024
+bge rep=1 700/2024
+bge rep=1 800/2024
+bge rep=1 900/2024
+bge rep=1 1000/2024
+bge rep=1 1100/2024
+bge rep=1 1200/2024
+bge rep=1 1300/2024
+bge rep=1 1400/2024
+bge rep=1 1500/2024
+bge rep=1 1600/2024
+bge rep=1 1700/2024
+bge rep=1 1800/2024
+bge rep=1 1900/2024
+bge rep=1 2000/2024
+bge rep=1 2024/2024
+[1mBertModel LOAD REPORT[0m from: BAAI/bge-small-en-v1.5
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+bge rep=2 100/2024
+bge rep=2 200/2024
+bge rep=2 300/2024
+bge rep=2 400/2024
+bge rep=2 500/2024
+bge rep=2 600/2024
+bge rep=2 700/2024
+bge rep=2 800/2024
+bge rep=2 900/2024
+bge rep=2 1000/2024
+bge rep=2 1100/2024
+bge rep=2 1200/2024
+bge rep=2 1300/2024
+bge rep=2 1400/2024
+bge rep=2 1500/2024
+bge rep=2 1600/2024
+bge rep=2 1700/2024
+bge rep=2 1800/2024
+bge rep=2 1900/2024
+bge rep=2 2000/2024
+bge rep=2 2024/2024
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+gemma rep=0 100/2024
+gemma rep=0 200/2024
+gemma rep=0 300/2024
+gemma rep=0 400/2024
+gemma rep=0 500/2024
+gemma rep=0 600/2024
+gemma rep=0 700/2024
+gemma rep=0 800/2024
+gemma rep=0 900/2024
+gemma rep=0 1000/2024
+gemma rep=0 1100/2024
+gemma rep=0 1200/2024
+gemma rep=0 1300/2024
+gemma rep=0 1400/2024
+gemma rep=0 1500/2024
+gemma rep=0 1600/2024
+gemma rep=0 1700/2024
+gemma rep=0 1800/2024
+gemma rep=0 1900/2024
+gemma rep=0 2000/2024
+gemma rep=0 2024/2024
+gemma rep=1 100/2024
+gemma rep=1 200/2024
+gemma rep=1 300/2024
+gemma rep=1 400/2024
+gemma rep=1 500/2024
+gemma rep=1 600/2024
+gemma rep=1 700/2024
+gemma rep=1 800/2024
+gemma rep=1 900/2024
+gemma rep=1 1000/2024
+gemma rep=1 1100/2024
+gemma rep=1 1200/2024
+gemma rep=1 1300/2024
+gemma rep=1 1400/2024
+gemma rep=1 1500/2024
+gemma rep=1 1600/2024
+gemma rep=1 1700/2024
+gemma rep=1 1800/2024
+gemma rep=1 1900/2024
+gemma rep=1 2000/2024
+gemma rep=1 2024/2024
+gemma rep=2 100/2024
+gemma rep=2 200/2024
+gemma rep=2 300/2024
+gemma rep=2 400/2024
+gemma rep=2 500/2024
+gemma rep=2 600/2024
+gemma rep=2 700/2024
+gemma rep=2 800/2024
+gemma rep=2 900/2024
+gemma rep=2 1000/2024
+gemma rep=2 1100/2024
+gemma rep=2 1200/2024
+gemma rep=2 1300/2024
+gemma rep=2 1400/2024
+gemma rep=2 1500/2024
+gemma rep=2 1600/2024
+gemma rep=2 1700/2024
+gemma rep=2 1800/2024
+gemma rep=2 1900/2024
+gemma rep=2 2000/2024
+gemma rep=2 2024/2024
+Inference stages complete; run analyze only after all six model/repetition runs finish.
