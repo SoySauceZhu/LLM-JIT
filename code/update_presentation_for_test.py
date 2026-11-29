@@ -300,6 +300,19 @@ def load_transcript():
     return scripts
 
 
+def order_table_borders(slide_xml):
+    """Put legacy table borders before fills as required by ECMA-376."""
+    border_tags = {name(A, side) for side in ("lnL", "lnR", "lnT", "lnB", "lnTlToBr", "lnBlToTr")}
+    changed = False
+    for props in slide_xml.iter(name(A, "tcPr")):
+        children = list(props)
+        ordered = sorted(children, key=lambda child: child.tag not in border_tags)
+        if children != ordered:
+            props[:] = ordered
+            changed = True
+    return changed
+
+
 def write_pptx(deck, new_slides, old_updates, order, scripts):
     ET.register_namespace("", PKG)
     with ZipFile(io.BytesIO(base_file("LLM-JIT-Presentation.pptx"))) as z:
@@ -371,6 +384,12 @@ def write_pptx(deck, new_slides, old_updates, order, scripts):
         notes_part(note, f"English talk script · Slide {number:02d} · {timecode}\n\n{speech}"
                          f"\n\nReference notes and sources\n\n{reference}")
         put(note_path, note)
+
+    for i in order:
+        slide_path = f"ppt/slides/slide{i}.xml"
+        slide_xml = parse(slide_path)
+        if order_table_borders(slide_xml):
+            put(slide_path, slide_xml)
 
     presentation = parse("ppt/presentation.xml")
     ids = presentation.find(name(P, "sldIdLst"))
