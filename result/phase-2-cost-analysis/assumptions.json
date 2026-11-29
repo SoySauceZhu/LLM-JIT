@@ -1,0 +1,20 @@
+{
+  "horizon": 5000,
+  "gpu_hourly_usd": 0.5,
+  "benchmark_directory": "result/phase-2-cost-analysis/benchmark",
+  "utilization": 1.0,
+  "cache_fraction": 0.0,
+  "teacher_input_per_million": 0.15,
+  "teacher_cached_per_million": 0.003,
+  "teacher_output_per_million": 0.6,
+  "min_macro_f1": 0.6633,
+  "bootstrap": 2000,
+  "seed": 42,
+  "price_source": "https://www.siliconflow.com/pricing",
+  "price_checked_date": "2026-11-27",
+  "teacher_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "gpu_price_role": "Illustrative scenario, not a market quote or actual bill",
+  "scope": "Same 5000 future requests per ready student; retrospective validation distribution",
+  "quality_mode": "Gemma strict generated labels including failures; BGE archived five-way labels",
+  "gate_rule": "confidence < threshold; equality retained; no invalid-output override"
+}

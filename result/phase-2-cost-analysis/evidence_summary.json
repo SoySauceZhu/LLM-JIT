@@ -1,0 +1,288 @@
+{
+  "validation_cases": 1013,
+  "input_tokens": 1036337,
+  "output_tokens": 1044,
+  "policies": 2552,
+  "teacher": {
+    "policy_id": "teacher",
+    "model": "teacher",
+    "n_train": 0,
+    "threshold": null,
+    "accuracy": 0.7857847976307996,
+    "macro_f1": 0.6833296894798819,
+    "agreement": 0.9990128331688055,
+    "error_rate": 0.21421520236920039,
+    "valid_rate": 0.9990128331688055,
+    "fallback_rate": 1.0,
+    "expected_errors": 1071.0760118460018,
+    "fixed_seconds": 0.0,
+    "fixed_cost_usd": 0.0,
+    "student_future_cost_usd": 0.0,
+    "teacher_future_cost_usd": 0.7703699407699901,
+    "student_unit_cost_usd": 0.0,
+    "fallback_unit_cost_usd": 0.000154073988153998,
+    "policy_unit_cost_usd": 0.000154073988153998,
+    "marginal_saving_usd": 0.0,
+    "total_cost_usd": 0.7703699407699901,
+    "teacher_baseline_cost_usd": 0.7703699407699901,
+    "savings_usd": 0.0,
+    "savings_percent": 0.0,
+    "break_even_requests": null,
+    "max_profitable_gpu_hourly_usd": null,
+    "inference_seconds_mean": 0.0,
+    "fallback_input_tokens_mean": 1023.0375123395854,
+    "fallback_output_tokens_mean": 1.0306021717670286,
+    "history_cost_usd": 0.0,
+    "lifecycle_total_cost_usd": 0.7703699407699901,
+    "lifecycle_savings_percent": 0.0
+  },
+  "bge_parity": {
+    "0_0": {
+      "max_probability_difference": 0.00019398299921202788,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.00016860290599618466
+    },
+    "100_0": {
+      "max_probability_difference": 0.0007608286800612207,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.00043889529888763157
+    },
+    "200_0": {
+      "max_probability_difference": 0.0012157002860974098,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0006438047771025746
+    },
+    "500_0": {
+      "max_probability_difference": 0.0015504563414636685,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0007582737814296747
+    },
+    "1000_0": {
+      "max_probability_difference": 0.0014333655768994924,
+      "label_mismatches": 2,
+      "batch64_max_probability_difference": 0.0007962094803447561
+    },
+    "2000_0": {
+      "max_probability_difference": 0.0019285096670187407,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0006634235496137397
+    },
+    "3000_0": {
+      "max_probability_difference": 0.0021650405552220975,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0010696923986650564
+    },
+    "4000_0": {
+      "max_probability_difference": 0.0021091792688195388,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.001298152933139729
+    },
+    "5000_0": {
+      "max_probability_difference": 0.002136319519877361,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0012634847162833474
+    },
+    "6000_0": {
+      "max_probability_difference": 0.0023090429505829846,
+      "label_mismatches": 1,
+      "batch64_max_probability_difference": 0.0009752503788046374
+    },
+    "7000_0": {
+      "max_probability_difference": 0.002436912902603061,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0009444483918316093
+    },
+    "8000_0": {
+      "max_probability_difference": 0.002439293013345112,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0009211740327400575
+    },
+    "9000_0": {
+      "max_probability_difference": 0.0024740218123380786,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0005907601218538838
+    },
+    "0_1": {
+      "max_probability_difference": 0.00019398299921202788,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.00016860290599618466
+    },
+    "100_1": {
+      "max_probability_difference": 0.0007608286800612207,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.00043889529888763157
+    },
+    "200_1": {
+      "max_probability_difference": 0.0012157002860974098,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0006438047771025746
+    },
+    "500_1": {
+      "max_probability_difference": 0.0015504563414636685,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0007582737814296747
+    },
+    "1000_1": {
+      "max_probability_difference": 0.0014333655768994924,
+      "label_mismatches": 2,
+      "batch64_max_probability_difference": 0.0007962094803447561
+    },
+    "2000_1": {
+      "max_probability_difference": 0.0019285096670187407,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0006634235496137397
+    },
+    "3000_1": {
+      "max_probability_difference": 0.0021650405552220975,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0010696923986650564
+    },
+    "4000_1": {
+      "max_probability_difference": 0.0021091792688195388,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.001298152933139729
+    },
+    "5000_1": {
+      "max_probability_difference": 0.002136319519877361,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0012634847162833474
+    },
+    "6000_1": {
+      "max_probability_difference": 0.0023090429505829846,
+      "label_mismatches": 1,
+      "batch64_max_probability_difference": 0.0009752503788046374
+    },
+    "7000_1": {
+      "max_probability_difference": 0.002436912902603061,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0009444483918316093
+    },
+    "8000_1": {
+      "max_probability_difference": 0.002439293013345112,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0009211740327400575
+    },
+    "9000_1": {
+      "max_probability_difference": 0.0024740218123380786,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0005907601218538838
+    },
+    "0_2": {
+      "max_probability_difference": 0.00019398299921202788,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.00016860290599618466
+    },
+    "100_2": {
+      "max_probability_difference": 0.0007608286800612207,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.00043889529888763157
+    },
+    "200_2": {
+      "max_probability_difference": 0.0012157002860974098,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0006438047771025746
+    },
+    "500_2": {
+      "max_probability_difference": 0.0015504563414636685,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0007582737814296747
+    },
+    "1000_2": {
+      "max_probability_difference": 0.0014333655768994924,
+      "label_mismatches": 2,
+      "batch64_max_probability_difference": 0.0007962094803447561
+    },
+    "2000_2": {
+      "max_probability_difference": 0.0019285096670187407,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0006634235496137397
+    },
+    "3000_2": {
+      "max_probability_difference": 0.0021650405552220975,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0010696923986650564
+    },
+    "4000_2": {
+      "max_probability_difference": 0.0021091792688195388,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.001298152933139729
+    },
+    "5000_2": {
+      "max_probability_difference": 0.002136319519877361,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0012634847162833474
+    },
+    "6000_2": {
+      "max_probability_difference": 0.0023090429505829846,
+      "label_mismatches": 1,
+      "batch64_max_probability_difference": 0.0009752503788046374
+    },
+    "7000_2": {
+      "max_probability_difference": 0.002436912902603061,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0009444483918316093
+    },
+    "8000_2": {
+      "max_probability_difference": 0.002439293013345112,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0009211740327400575
+    },
+    "9000_2": {
+      "max_probability_difference": 0.0024740218123380786,
+      "label_mismatches": 0,
+      "batch64_max_probability_difference": 0.0005907601218538838
+    }
+  },
+  "gemma_parity": {
+    "100": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "200": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "500": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "1000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "2000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "3000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "4000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "5000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "6000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "7000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "8000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    },
+    "9000": {
+      "max_confidence_difference": 0.0,
+      "label_mismatches": 0
+    }
+  },
+  "benchmark_wall_seconds": 2515.1188564299955,
+  "bootstrap_note": "Paired case bootstrap; conditional on fixed selected policy, no selection correction, no timing/price uncertainty"
+}

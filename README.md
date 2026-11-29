@@ -6,7 +6,13 @@ The default pairing is **DeepSeek V4.1 Flash 1017 Teacher → Gemma 3 270M IT St
 
 [Student accuracy 与 Teacher consistency 未达 90% 的综合分析](Student_Accuracy_Consistency_Analysis.md)汇总任务难度、标签口径、类别不平衡、训练方案、输出失败及 confidence 证据，并区分已确认结论与待验证原因。
 
+[项目综合报告：蒸馏实验与成本收益](result/project-report.md)以摘要、10 个章节和附录串联两个阶段，覆盖完整训练与推理实验、三类 Student 的学习曲线、Teacher 对比、置信度回退、5,000 条未来请求的回本与错误损失分析，并给出适用条件和部署建议。
+
+[演示 PPT](result/presentation/LLM-JIT-Presentation.pptx)与 [PDF 演示版](result/presentation/LLM-JIT-Presentation.pdf)包含 13 页正文和 4 页答辩备用页；配套 [中文讲解稿 PDF](result/presentation/presentation-guide.pdf)与 [Markdown](result/presentation/presentation-guide.md)。英文演示采用参考稿的浅色背景、蓝绿图表和侧栏解读风格，使用本项目实验结果。
+
 [第一阶段分类与蒸馏实验结果](result/phase-1-results.md)汇总 Teacher 全量推理、Student 训练与验证、置信度回退，以及第二阶段成本分析所需的归档数据。
+
+[第二阶段成本与收益分析](result/phase-2-cost-analysis/report.md)基于 Quadro RTX 6000 实测时间和 Teacher Token 用量，比较部署后 5,000 条请求的训练投入、回本、门控成本与分类错误损失；附完整数据、单请求复验和可用于 PPT 的图表。
 
 ## Environment
 

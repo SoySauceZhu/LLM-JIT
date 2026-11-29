@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "policies_recomputed": 2551,
+  "policies_matching_phase1_archive": 2550,
+  "source_hashes_verified": 102,
+  "checks": [
+    "paired IDs",
+    "reference errors including invalids",
+    "five-class F1",
+    "token-weighted fallback costs",
+    "fixed and variable cost reconciliation",
+    "break-even integer boundaries",
+    "full fallback overhead",
+    "monotone fallback and cost",
+    "optimal-envelope interiors",
+    "report links"
+  ]
+}

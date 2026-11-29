@@ -1,0 +1,125 @@
+{
+  "unconstrained": [
+    {
+      "policy_id": "bge_n0000_t0.000",
+      "lambda_from_usd": 0,
+      "lambda_to_usd": 7.367186205280635e-09,
+      "benefit_intercept_usd": 0.7633410107989577,
+      "avoided_errors": -2556.7620927937
+    },
+    {
+      "policy_id": "bge_n0100_t0.000",
+      "lambda_from_usd": 7.367186205280635e-09,
+      "lambda_to_usd": 1.4391734020946544e-07,
+      "benefit_intercept_usd": 0.7633286473077938,
+      "avoided_errors": -878.5784797631
+    },
+    {
+      "policy_id": "bge_n0200_t0.000",
+      "lambda_from_usd": 1.4391734020946544e-07,
+      "lambda_to_usd": 4.3726843164256546e-07,
+      "benefit_intercept_usd": 0.7633059160398437,
+      "avoided_errors": -720.631786772
+    },
+    {
+      "policy_id": "bge_n0500_t0.000",
+      "lambda_from_usd": 4.3726843164256546e-07,
+      "lambda_to_usd": 5.523420960704282e-07,
+      "benefit_intercept_usd": 0.7632325343681958,
+      "avoided_errors": -552.8134254689
+    },
+    {
+      "policy_id": "bge_n1000_t0.000",
+      "lambda_from_usd": 5.523420960704282e-07,
+      "lambda_to_usd": 5.011356530521796e-06,
+      "benefit_intercept_usd": 0.7631016734569847,
+      "avoided_errors": -315.8933859822
+    },
+    {
+      "policy_id": "bge_n3000_t0.000",
+      "lambda_from_usd": 5.011356530521796e-06,
+      "lambda_to_usd": 2.477297476913435e-05,
+      "benefit_intercept_usd": 0.7626069689623628,
+      "avoided_errors": -217.1767028628
+    },
+    {
+      "policy_id": "bge_n7000_t0.000",
+      "lambda_from_usd": 2.477297476913435e-05,
+      "lambda_to_usd": 0.0003641700000009149,
+      "benefit_intercept_usd": 0.7615064913072668,
+      "avoided_errors": -172.754195459
+    },
+    {
+      "policy_id": "bge_n7000_t0.400",
+      "lambda_from_usd": 0.0003641700000009149,
+      "lambda_to_usd": 0.0006255346032605224,
+      "benefit_intercept_usd": 0.7525190776843644,
+      "avoided_errors": -148.0750246792
+    },
+    {
+      "policy_id": "bge_n9000_t0.540",
+      "lambda_from_usd": 0.0006255346032605224,
+      "lambda_to_usd": 0.001371359999997878,
+      "benefit_intercept_usd": 0.6969434465950797,
+      "avoided_errors": -59.2300098717
+    },
+    {
+      "policy_id": "bge_n9000_t0.640",
+      "lambda_from_usd": 0.001371359999997878,
+      "lambda_to_usd": 0.0015820500000071674,
+      "benefit_intercept_usd": 0.6292553913137371,
+      "avoided_errors": -9.8716683119
+    },
+    {
+      "policy_id": "bge_n9000_t0.680",
+      "lambda_from_usd": 0.0015820500000071674,
+      "lambda_to_usd": 0.04386896946226417,
+      "benefit_intercept_usd": 0.6136379184608249,
+      "avoided_errors": 0.0
+    },
+    {
+      "policy_id": "gemma_n1000_t0.960",
+      "lambda_from_usd": 0.04386896946226417,
+      "lambda_to_usd": null,
+      "benefit_intercept_usd": -0.03595195511588145,
+      "avoided_errors": 14.8075024679
+    }
+  ],
+  "macro_f1_constrained": [
+    {
+      "policy_id": "bge_n9000_t0.600",
+      "lambda_from_usd": 0,
+      "lambda_to_usd": 0.0005382370661744023,
+      "benefit_intercept_usd": 0.65929092931966,
+      "avoided_errors": -54.2941757157
+    },
+    {
+      "policy_id": "bge_n8000_t0.600",
+      "lambda_from_usd": 0.0005382370661744023,
+      "lambda_to_usd": 0.0007155322668060731,
+      "benefit_intercept_usd": 0.6539776315292162,
+      "avoided_errors": -44.4225074038
+    },
+    {
+      "policy_id": "bge_n9000_t0.640",
+      "lambda_from_usd": 0.0007155322668060731,
+      "lambda_to_usd": 0.0015820500000071674,
+      "benefit_intercept_usd": 0.6292553913137371,
+      "avoided_errors": -9.8716683119
+    },
+    {
+      "policy_id": "bge_n9000_t0.680",
+      "lambda_from_usd": 0.0015820500000071674,
+      "lambda_to_usd": 0.04386896946226417,
+      "benefit_intercept_usd": 0.6136379184608249,
+      "avoided_errors": 0.0
+    },
+    {
+      "policy_id": "gemma_n1000_t0.960",
+      "lambda_from_usd": 0.04386896946226417,
+      "lambda_to_usd": null,
+      "benefit_intercept_usd": -0.03595195511588145,
+      "avoided_errors": 14.8075024679
+    }
+  ]
+}
