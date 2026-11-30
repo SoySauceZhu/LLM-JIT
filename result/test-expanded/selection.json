@@ -1,0 +1,127 @@
+{
+  "selection_data": "October 2024 Validation (1013 samples)",
+  "evaluation_data": "November-December 2024 chronological Test (2024 samples)",
+  "original_protocol_sha256": "2c005303bf046bf20c18faf589d6b9cf0fc87a3792cfe6f2c2210153cbd54087",
+  "comparison": "Independent Gemma 3 inference on the original Test cohort. The previously frozen n1000 pure and gated results remain in result/test-final. No threshold search.",
+  "already_evaluated": [
+    "gemma3-270m-it_v3_n1000"
+  ],
+  "models": {
+    "gemma3-270m-it_v3_n7000": {
+      "validation": {
+        "accuracy": 0.7393879565646594,
+        "macro_f1": 0.6366425257552889,
+        "teacher_agreement_all_cases": 0.8232971372161896
+      },
+      "selection_reasons": [
+        "Gemma 3 standard learning curve top 2 on Validation Macro-F1"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "08a52ac04efe5bf666c511a37723cfd0bb6c19a3b2ea8cfa5fefa6a149607d8b",
+        "adapter_model.safetensors": "99592d394d22af663f0cfe8554d5230da58ce0967fe552058694ffa2c1ddf8f3"
+      }
+    },
+    "gemma3-270m-it_v3_n8000": {
+      "validation": {
+        "accuracy": 0.7482724580454096,
+        "macro_f1": 0.639279857824196,
+        "teacher_agreement_all_cases": 0.8351431391905232
+      },
+      "selection_reasons": [
+        "Gemma 3 standard learning curve top 2 on Validation Macro-F1"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "08a52ac04efe5bf666c511a37723cfd0bb6c19a3b2ea8cfa5fefa6a149607d8b",
+        "adapter_model.safetensors": "53137d5109f08a096c3db6de21aee7269b218ff8001e20a0602327904868bca2"
+      }
+    },
+    "gemma3-270m-it_v3_n9000": {
+      "validation": {
+        "accuracy": 0.7453109575518263,
+        "macro_f1": 0.6273563335446619,
+        "teacher_agreement_all_cases": 0.843040473840079
+      },
+      "selection_reasons": [
+        "gemma3 top 3 on Validation teacher_agreement_all_cases, including ties"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "c5d63ac3a47a7d2d08a394a366cb070dc1daa8807c26094fea4de480f0a12adb",
+        "adapter_model.safetensors": "a3535c5700c74779f5314e5f1048d6324e8331d674ea7f8d76571e93868c1b40"
+      }
+    },
+    "gemma3-270m-it_v3_n9000_bf16_mixed_be1.5_torch28_mb4": {
+      "validation": {
+        "accuracy": 0.7541954590325765,
+        "macro_f1": 0.6378463556033036,
+        "teacher_agreement_all_cases": 0.8450148075024679
+      },
+      "selection_reasons": [
+        "gemma3 top 3 on Validation accuracy, including ties",
+        "gemma3 top 3 on Validation teacher_agreement_all_cases, including ties"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "08a52ac04efe5bf666c511a37723cfd0bb6c19a3b2ea8cfa5fefa6a149607d8b",
+        "adapter_model.safetensors": "9ca1e1bfd04bb5d90b48e47e76965f6726df31de7dccefcc843493a0ea6c5769"
+      }
+    },
+    "gemma3-270m-it_v3_n9000_r16_a32_lr5e-5_e3_drop0.05": {
+      "validation": {
+        "accuracy": 0.7462981243830207,
+        "macro_f1": 0.6415286960222666,
+        "teacher_agreement_all_cases": 0.8311944718657454
+      },
+      "selection_reasons": [
+        "gemma3 top 3 on Validation macro_f1, including ties"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "a03f7c7272140ddb2ad2296a80e493c7c60be6a3c4f2b29a190bda22a4b2be44",
+        "adapter_model.safetensors": "c1f6d4806fed7d0cdea89c2496c3db0c91b6d119e7fba8a6737423397c15361d"
+      }
+    },
+    "gemma3-270m-it_v3_n9000_r16_a64_lr5e-5_e3_drop0.05": {
+      "validation": {
+        "accuracy": 0.7492596248766041,
+        "macro_f1": 0.6430833491772147,
+        "teacher_agreement_all_cases": 0.8361303060217177
+      },
+      "selection_reasons": [
+        "gemma3 top 3 on Validation macro_f1, including ties"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "ea497c8870b2464a0be6edda32c1967394df55cb760e496fd51d98e55be1c4a9",
+        "adapter_model.safetensors": "7188a80c8600b2b480bfb919e5773e20657443b55d732d0d442d8a215d470cb1"
+      }
+    },
+    "gemma3-270m-it_v3_n9000_r32_a64_lr5e-5_e3_drop0.05": {
+      "validation": {
+        "accuracy": 0.7522211253701876,
+        "macro_f1": 0.6401950547773064,
+        "teacher_agreement_all_cases": 0.8381046396841066
+      },
+      "selection_reasons": [
+        "gemma3 top 3 on Validation accuracy, including ties"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "7c9e5d38478ae66eeb9ba69636259950f236ee8bf5921f01656e4b67a9ac9f43",
+        "adapter_model.safetensors": "d20bf8f468fb4512eb2bed496aa7fbdca35d6b91c198837920509a7d4e667611"
+      }
+    },
+    "gemma3-270m-it_v3_n9000_r8_a16_lr1e-4_e3_drop0.05": {
+      "validation": {
+        "accuracy": 0.7522211253701876,
+        "macro_f1": 0.6495285790125415,
+        "teacher_agreement_all_cases": 0.84106614017769
+      },
+      "selection_reasons": [
+        "gemma3 top 3 on Validation accuracy, including ties",
+        "gemma3 top 3 on Validation macro_f1, including ties",
+        "gemma3 top 3 on Validation teacher_agreement_all_cases, including ties"
+      ],
+      "lora_adapter": {
+        "adapter_config.json": "08a52ac04efe5bf666c511a37723cfd0bb6c19a3b2ea8cfa5fefa6a149607d8b",
+        "adapter_model.safetensors": "d869193d1fa6f6a40ada24fb28a48ff8701cea84f17bbe541c39477bb4328ec6"
+      }
+    }
+  },
+  "selection_rule": "Gemma 3 top three archived LoRA configurations per October Validation metric (accuracy, macro-F1, Teacher agreement), including ties, plus the two standard-learning-curve leaders by macro-F1."
+}

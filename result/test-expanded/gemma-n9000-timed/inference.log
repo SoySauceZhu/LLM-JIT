@@ -1,0 +1,68 @@
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights:   0%|          | 1/236 [00:00<00:24,  9.59it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 1335.53it/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+gemma rep=0 100/2024
+gemma rep=0 200/2024
+gemma rep=0 300/2024
+gemma rep=0 400/2024
+gemma rep=0 500/2024
+gemma rep=0 600/2024
+gemma rep=0 700/2024
+gemma rep=0 800/2024
+gemma rep=0 900/2024
+gemma rep=0 1000/2024
+gemma rep=0 1100/2024
+gemma rep=0 1200/2024
+gemma rep=0 1300/2024
+gemma rep=0 1400/2024
+gemma rep=0 1500/2024
+gemma rep=0 1600/2024
+gemma rep=0 1700/2024
+gemma rep=0 1800/2024
+gemma rep=0 1900/2024
+gemma rep=0 2000/2024
+gemma rep=0 2024/2024
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights:   0%|          | 1/236 [00:00<00:42,  5.58it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 1209.50it/s]
+gemma rep=1 100/2024
+gemma rep=1 200/2024
+gemma rep=1 300/2024
+gemma rep=1 400/2024
+gemma rep=1 500/2024
+gemma rep=1 600/2024
+gemma rep=1 700/2024
+gemma rep=1 800/2024
+gemma rep=1 900/2024
+gemma rep=1 1000/2024
+gemma rep=1 1100/2024
+gemma rep=1 1200/2024
+gemma rep=1 1300/2024
+gemma rep=1 1400/2024
+gemma rep=1 1500/2024
+gemma rep=1 1600/2024
+gemma rep=1 1700/2024
+gemma rep=1 1800/2024
+gemma rep=1 1900/2024
+gemma rep=1 2000/2024
+gemma rep=1 2024/2024
+Loading weights:   0%|          | 0/236 [00:00<?, ?it/s]Loading weights:   0%|          | 1/236 [00:00<00:34,  6.75it/s]Loading weights:  87%|████████▋ | 205/236 [00:00<00:00, 989.11it/s]Loading weights: 100%|██████████| 236/236 [00:00<00:00, 914.98it/s]
+gemma rep=2 100/2024
+gemma rep=2 200/2024
+gemma rep=2 300/2024
+gemma rep=2 400/2024
+gemma rep=2 500/2024
+gemma rep=2 600/2024
+gemma rep=2 700/2024
+gemma rep=2 800/2024
+gemma rep=2 900/2024
+gemma rep=2 1000/2024
+gemma rep=2 1100/2024
+gemma rep=2 1200/2024
+gemma rep=2 1300/2024
+gemma rep=2 1400/2024
+gemma rep=2 1500/2024
+gemma rep=2 1600/2024
+gemma rep=2 1700/2024
+gemma rep=2 1800/2024
+gemma rep=2 1900/2024
+gemma rep=2 2000/2024
+gemma rep=2 2024/2024
+Inference stages complete; run analyze only after all six model/repetition runs finish.

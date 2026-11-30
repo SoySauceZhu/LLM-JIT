@@ -1,0 +1,32 @@
+{
+  "test_cases": 2024,
+  "gpu": "Quadro RTX 6000",
+  "complete_predictions": 6072,
+  "repetitions": 3,
+  "quality_rep": 0,
+  "threshold": 0.92,
+  "prior_pure_label_changes": 0,
+  "protocol_sha256": "7521c5ad4dda0497272d42a592562e718664fc8560a3297d4a304aab21fd71ac",
+  "ledger_sha256": "316c16cd1b3816d92c54a2d9ab85253277f98bb6c3c1d9c1a3d7998d2849253d",
+  "report_code_sha256": "56f5a9d2191e1c0db9bb05f7eec5e988d0c2e537c6c80a6ed55aa9ff333ef97c",
+  "repetition_parity": [
+    {
+      "rep": 0,
+      "label_changes_vs_rep0": 0,
+      "route_changes_vs_rep0": 0,
+      "max_confidence_difference": 0.0
+    },
+    {
+      "rep": 1,
+      "label_changes_vs_rep0": 0,
+      "route_changes_vs_rep0": 0,
+      "max_confidence_difference": 0.0
+    },
+    {
+      "rep": 2,
+      "label_changes_vs_rep0": 0,
+      "route_changes_vs_rep0": 0,
+      "max_confidence_difference": 0.0
+    }
+  ]
+}

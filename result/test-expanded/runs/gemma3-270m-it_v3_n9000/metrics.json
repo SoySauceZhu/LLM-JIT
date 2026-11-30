@@ -1,0 +1,233 @@
+{
+  "n_expected": 2024,
+  "n_terminal": 2024,
+  "n_pending": 0,
+  "complete": true,
+  "provisional": false,
+  "metric_denominator": "terminal_cases",
+  "teacher_run": "/home/ubuntu/LLM-JIT/output/baseline_v3/teacher_deepseek-v4.1-flash-1017_all",
+  "teacher_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "model": "google/gemma-3-270m-it",
+  "model_revision": "ac82b4e820549b854eebf28ce6dedaf9fdfa17b3",
+  "device": "cuda",
+  "dtype": "torch.float32",
+  "pairing_status": "complete",
+  "clipped": 15,
+  "usage": {
+    "attempts": 2070,
+    "known_prompt_tokens": 2250571,
+    "known_completion_tokens": 4048,
+    "attempts_missing_usage": 0,
+    "attempt_seconds": 171.46711453062017,
+    "cost_usd": null,
+    "pricing_status": "unpriced"
+  },
+  "strict_generation": {
+    "n": 2024,
+    "valid_rate": 0.9772727272727273,
+    "accuracy": 0.7504940711462451,
+    "macro_f1": 0.6045048747340325,
+    "per_class": {
+      "A": {
+        "support": 207,
+        "recall": 0.5265700483091788,
+        "fpr": 0.02201430930104568,
+        "f1": 0.6123595505617978
+      },
+      "B": {
+        "support": 149,
+        "recall": 0.24161073825503357,
+        "fpr": 0.007466666666666667,
+        "f1": 0.36180904522613067
+      },
+      "C": {
+        "support": 1204,
+        "recall": 0.8712624584717608,
+        "fpr": 0.30609756097560975,
+        "f1": 0.8378594249201278
+      },
+      "D": {
+        "support": 389,
+        "recall": 0.7480719794344473,
+        "fpr": 0.07522935779816514,
+        "f1": 0.7247820672478207
+      },
+      "E": {
+        "support": 75,
+        "recall": 0.4533333333333333,
+        "fpr": 0.01590559261159569,
+        "f1": 0.4857142857142857
+      }
+    },
+    "correct": 1519,
+    "teacher_matches": 1731,
+    "teacher_agreement_all_cases": 0.8552371541501976,
+    "predicted_counts": {
+      "A": 149,
+      "D": 414,
+      "C": 1300,
+      "FAIL": 46,
+      "E": 65,
+      "B": 50
+    },
+    "confusion_rows_reference_columns_prediction": {
+      "A": {
+        "A": 109,
+        "B": 9,
+        "C": 57,
+        "D": 19,
+        "E": 6,
+        "FAIL": 7
+      },
+      "B": {
+        "A": 21,
+        "B": 36,
+        "C": 79,
+        "D": 9,
+        "E": 3,
+        "FAIL": 1
+      },
+      "C": {
+        "A": 12,
+        "B": 5,
+        "C": 1049,
+        "D": 88,
+        "E": 17,
+        "FAIL": 33
+      },
+      "D": {
+        "A": 5,
+        "B": 0,
+        "C": 83,
+        "D": 291,
+        "E": 5,
+        "FAIL": 5
+      },
+      "E": {
+        "A": 2,
+        "B": 0,
+        "C": 32,
+        "D": 7,
+        "E": 34,
+        "FAIL": 0
+      }
+    }
+  },
+  "first_token_choice": {
+    "n": 2024,
+    "valid_rate": 1.0,
+    "accuracy": 0.766798418972332,
+    "macro_f1": 0.6066584799460853,
+    "per_class": {
+      "A": {
+        "support": 207,
+        "recall": 0.5265700483091788,
+        "fpr": 0.02201430930104568,
+        "f1": 0.6123595505617978
+      },
+      "B": {
+        "support": 149,
+        "recall": 0.24161073825503357,
+        "fpr": 0.007466666666666667,
+        "f1": 0.36180904522613067
+      },
+      "C": {
+        "support": 1204,
+        "recall": 0.8986710963455149,
+        "fpr": 0.32195121951219513,
+        "f1": 0.8486274509803922
+      },
+      "D": {
+        "support": 389,
+        "recall": 0.7480719794344473,
+        "fpr": 0.07522935779816514,
+        "f1": 0.7247820672478207
+      },
+      "E": {
+        "support": 75,
+        "recall": 0.4533333333333333,
+        "fpr": 0.01590559261159569,
+        "f1": 0.4857142857142857
+      }
+    },
+    "correct": 1552,
+    "teacher_matches": 1762,
+    "teacher_agreement_all_cases": 0.8705533596837944,
+    "predicted_counts": {
+      "A": 149,
+      "D": 414,
+      "C": 1346,
+      "E": 65,
+      "B": 50
+    },
+    "confusion_rows_reference_columns_prediction": {
+      "A": {
+        "A": 109,
+        "B": 9,
+        "C": 64,
+        "D": 19,
+        "E": 6,
+        "FAIL": 0
+      },
+      "B": {
+        "A": 21,
+        "B": 36,
+        "C": 80,
+        "D": 9,
+        "E": 3,
+        "FAIL": 0
+      },
+      "C": {
+        "A": 12,
+        "B": 5,
+        "C": 1082,
+        "D": 88,
+        "E": 17,
+        "FAIL": 0
+      },
+      "D": {
+        "A": 5,
+        "B": 0,
+        "C": 88,
+        "D": 291,
+        "E": 5,
+        "FAIL": 0
+      },
+      "E": {
+        "A": 2,
+        "B": 0,
+        "C": 32,
+        "D": 7,
+        "E": 34,
+        "FAIL": 0
+      }
+    }
+  },
+  "teacher_agreement_by_class": {
+    "A": {
+      "support": 152,
+      "matches": 114,
+      "agreement": 0.75
+    },
+    "B": {
+      "support": 67,
+      "matches": 32,
+      "agreement": 0.47761194029850745
+    },
+    "C": {
+      "support": 1266,
+      "matches": 1166,
+      "agreement": 0.9210110584518167
+    },
+    "D": {
+      "support": 435,
+      "matches": 362,
+      "agreement": 0.832183908045977
+    },
+    "E": {
+      "support": 102,
+      "matches": 57,
+      "agreement": 0.5588235294117647
+    }
+  }
+}

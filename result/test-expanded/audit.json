@@ -1,0 +1,58 @@
+{
+  "original_protocol_sha256": "2c005303bf046bf20c18faf589d6b9cf0fc87a3792cfe6f2c2210153cbd54087",
+  "test_rows_per_configuration": 2024,
+  "checks": [
+    "frozen ordered test inputs and labels",
+    "archived adapter SHA-256",
+    "all cases evaluated",
+    "recomputed strict and first-token metrics from predictions"
+  ],
+  "runs": {
+    "gemma3-270m-it_v3_n1000": {
+      "source": "../test-final/metrics.csv",
+      "policy_id": "gemma_pure"
+    },
+    "gemma3-270m-it_v3_n7000": {
+      "config.json": "9a182f46bac1e425b6a988364fae8c46b1c181f83d45ca79f6a659784afb24d0",
+      "metrics.json": "fdd7367982ffdf7e5a7be81e524977ec512c97bbf9e56b495529bfb9c6137864",
+      "predictions.csv.gz": "968230d908fab6bbba672f8360c053031db15f9d11475d6a33916704e88bbcd8"
+    },
+    "gemma3-270m-it_v3_n8000": {
+      "config.json": "31df3302098855bd256a69989a3219d0a33f2f8f1d952aaf974f3a5bfead185d",
+      "metrics.json": "ec4f5b441ffa4c746d13d5308e2f0cc1a7a14cea4dd1b27690fc40ad6ebd59d3",
+      "predictions.csv.gz": "7be2ad148a07c5c689ef833a90c4bfb2b38406513a9cea8261763dac9bb5fb35"
+    },
+    "gemma3-270m-it_v3_n9000": {
+      "config.json": "95655b3c93327eea6e2c7435232d39fe822b8e388f2de0e0100e6610a81c9c9d",
+      "metrics.json": "3c1d40f511c17686bfa5205e90a632d7c72c30106384ac5b47a1017440a1fdca",
+      "predictions.csv.gz": "5d1c3be87d0b52b8fe0cc04af04dd2670bd899e7197a0d71d2db2eb4a23f9c04"
+    },
+    "gemma3-270m-it_v3_n9000_bf16_mixed_be1.5_torch28_mb4": {
+      "status": "missing original adapter",
+      "expected_adapter_sha256": {
+        "adapter_config.json": "08a52ac04efe5bf666c511a37723cfd0bb6c19a3b2ea8cfa5fefa6a149607d8b",
+        "adapter_model.safetensors": "9ca1e1bfd04bb5d90b48e47e76965f6726df31de7dccefcc843493a0ea6c5769"
+      }
+    },
+    "gemma3-270m-it_v3_n9000_r16_a32_lr5e-5_e3_drop0.05": {
+      "config.json": "14eecb7f1ffd35192f23f04138d384e5ffaf3d26b705c30aeaa7b040d32665c1",
+      "metrics.json": "ec4814913241dad1a822c60110ea12ecafdf7bc3a96ce2f2428e97f409589fba",
+      "predictions.csv.gz": "cfa6717748f67ebc70c4c5d32bfc1a8bd63d5ce7a1328508e05a56276054f91a"
+    },
+    "gemma3-270m-it_v3_n9000_r16_a64_lr5e-5_e3_drop0.05": {
+      "config.json": "f9ad233a1c2aa4e0c94f5d8960205888829de7e8d578275cd80c139a47880e22",
+      "metrics.json": "e21f1fb0a74ddcbfae1185afcd536faadb21d92b87d00a28fd89490a706568a6",
+      "predictions.csv.gz": "5aec828627517026c3b2b60e2bd93b514b2033dc18269e62c8b7d549ca84c4d1"
+    },
+    "gemma3-270m-it_v3_n9000_r32_a64_lr5e-5_e3_drop0.05": {
+      "config.json": "21cd5d8ceeac4eb292d0b80e76aade24df98accf39b70c916095c4ee23263c08",
+      "metrics.json": "8f831abb1230ea95d587094b907c10e179caae0ec6a3cea578ff06c59aa3be90",
+      "predictions.csv.gz": "e1317b01ce74793367a9a492c176a4372dd8e0dc27ae73218a24bea2460d9c24"
+    },
+    "gemma3-270m-it_v3_n9000_r8_a16_lr1e-4_e3_drop0.05": {
+      "config.json": "8c03de431e0644b9a298db099fded20887ade69260245321674cbeb6b874411b",
+      "metrics.json": "2313d541850502eeddd7d6abeb25f49d984768bd7523765405ebce95f45ba6bc",
+      "predictions.csv.gz": "b16c604eda81b4875ebde641fa31e71a396f6db27049dcc91235d2ab6013aea8"
+    }
+  }
+}
