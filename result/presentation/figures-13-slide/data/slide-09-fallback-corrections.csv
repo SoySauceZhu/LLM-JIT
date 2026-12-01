@@ -1,0 +1,3 @@
+configuration,pure_correct,gated_correct,pure_test_accuracy,gated_test_accuracy,teacher_calls,teacher_call_rate,recovered,new_errors,net_extra_correct
+Gemma 3 n9000  ·  0.92 gate,1519,1610,0.7504940711462451,0.7954545454545454,712,0.35177865612648224,150,59,91
+BGE + LR n9000  ·  0.68 gate,1541,1594,0.7613636363636364,0.7875494071146245,358,0.17687747035573123,92,39,53

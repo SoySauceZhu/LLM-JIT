@@ -1,0 +1,4 @@
+role,model,trainable_parameters,setup
+Teacher,DeepSeek V4.1 Flash 1017,,Archived Teacher labels
+Student,Gemma 3 270M IT LoRA,368640,"Rank 8, alpha 16, learning rate 0.0002, 3 epochs"
+Student,BGE-small-en-v1.5 + LR,1925,"Frozen 384-dimensional encoder, five-class logistic regression"

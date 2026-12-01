@@ -1,0 +1,3 @@
+complaint_id,confidence,threshold,student_label,final_label,reference_label,fallback
+10648938,0.951618527684392,0.68,A,A,A,False
+10660131,0.5757432387755039,0.68,C,D,D,True

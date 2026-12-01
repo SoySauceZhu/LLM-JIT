@@ -1,0 +1,2 @@
+gpu_hourly_usd,utilization,teacher_input_per_million,teacher_cached_per_million,teacher_output_per_million,cache_fraction,horizon,price_snapshot
+0.5,1.0,0.15,0.003,0.6,0.0,5000,2026-11-27

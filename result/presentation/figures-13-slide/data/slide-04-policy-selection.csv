@@ -1,0 +1,5 @@
+stage,policy_id,model,n_train,threshold,selection
+Original Test,gemma_quality,gemma,1000,0.96,Validation maximum accuracy subject to macro-F1 >= 0.6633; lowest cost tie-break
+Original Test,bge_cost,bge,9000,0.6,Validation minimum cost subject to macro-F1 >= 0.6633
+Original Test,bge_balanced,bge,9000,0.68,User-approved Validation balance: teacher-level accuracy with lower modeled cost
+Supplemental Test,gemma_n9000_gate_092,gemma,9000,0.92,Maximum October Validation accuracy; lowest cost tie-break

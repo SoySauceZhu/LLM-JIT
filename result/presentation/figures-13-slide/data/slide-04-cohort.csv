@@ -1,0 +1,4 @@
+split,period_utc,requests,role
+History,Jan–Sep,9159,"9,155 valid Teacher labels"
+Validation,Oct,1013,Choose models and thresholds
+Test,Nov–Dec,2024,Evaluate held-out requests
