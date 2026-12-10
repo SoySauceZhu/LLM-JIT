@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-When a LLM classifier is invoked repeatedly, its past answers can be collected and reused to distill a small student model specialized for classification tasks of the same domain. Waiting for more labels may improve that model, but leaves fewer requests on which to recover its training cost. We investigated the trade-off on mortgage complaints (CFPB) and news classification (AG News) tasks, focusing on classification quality, student-teacher agreement and cumulative costs and profits. We evaluated the frozen CFPB policies on 2,024 held-out complaints from November and December. A gated embedding LR classifier processes 82.31\% of online requests and scores 0.69 percentage points below the DeepSeek teacher in accuracy. It requires only 25 requests to recover its training and deployment cost, but takes 9,000 valid labels to train before being switched online. On AG News, a gated LoRA student trained on 100 labels reduced modeled cost by 59.0\% over the first 5,000 requests, with accuracy 0.06 percentage points below the teacher. The two cases illustrated that the decision to adapt a distilled student model should consider both the timing to train and the traffic remaining after it.
+LLMs support a wide range of tasks, but invoking them for every request can be costly, especially when similar, simple requests recur and require fast responses. A service can use knowledge distillation to train a lightweight classifier on the LLM’s historic predictions and substitute the teacher LLM. Waiting for more labels may improve that model, but leaves fewer requests on which to recover its training cost. We study the trade-off on mortgage complaints (CFPB) and news classification (AG News) tasks, focusing on classification quality, student-teacher agreement and cumulative costs. On 2,024 temporally held-out mortgage complaints, a gated embedding classifier handled 82.31\% of requests locally and scored 0.69 percentage points below DeepSeek in accuracy. It needed only 25 further requests to recover its fixed cost at held-out serving rates, but it requires 9,000 valid labels to tain before releasing. On AG News, a gated LoRA student trained on 100 labels broke even by requests 305–315 across three replay orders. Over the first 5,000 requests it reduced modeled cost by 59.0\% at an accuracy gap of 0.06 percentage points. The two cases illustrate both training timing and remaining traffic volume should be considered when adpating a student.
 \end{abstract}
 
 \section{Introduction}
@@ -85,7 +85,7 @@ On the same October complaints, the first 100 training labels gave BGE + LR 61.0
 
 The metrics diverged even late in training (Figure~\ref{fig:learning}). From 8,000 to 9,000 labels Gemma's agreement rose from 83.51\% to 84.30\%, while accuracy fell from 74.83\% to 74.53\% and macro-F1 from 0.6393 to 0.6274. Qwen reached the highest accuracy at 8,000 labels (77.10\%) and its best macro-F1 at 7,000 (0.6567). All standalone CFPB students fell short of the 0.6633 validation target. On AG News, DistilBERT LoRA outscored MiniLM + LR at every measured budget from 50 to 1,000 labels. We next ask how much quality a fixed student can recover by deferring uncertain cases.
 
-\subsection{RQ2. What do additional teacher calls recover?}
+\subsection{RQ2. How much fallback policy contributes?}
 
 \begin{figure}[H]
 \centering
@@ -173,7 +173,8 @@ A prospective controller must choose whether to train, wait, or keep calling the
 
 \section{Conclusion}
 
-Teacher-generated labels can support a local classifier even when the standalone student falls short of the teacher. The deployment decision depends on how much history the student needs, what it saves per request after fallback, and how many requests remain. On CFPB, fallback reversed the ranking of the two 9,000-label students at different call volumes. On AG News, gated LoRA recovered 3.26 accuracy points and repaid an early investment within a short replay. The CFPB example shows why excellent payback after activation can coexist with zero savings over an entire 5,000-request service.
+Repeated classification tasks completed by teacher can support training a student classifier capable of handle considerable portion of requests. However, decision on whether to deploy such a pipeline depends on how much history the student needs, what it saves per request after fallback, and how many requests remain. On CFPB, fallback plicy reversed the ranking of the two 9,000-label students at different call volumes. On AG News, gated LoRA recovered 3.26 accuracy points, paying back the early investment within a short replay. In real world, if the workload ends after 5,000 requests and a satisfying student requires 9,000 labels to train, the deployment decision is clear: even a payback period of just 25 additional requests cannot justify training the student for this workload.
+
 
 \begingroup
 \small
