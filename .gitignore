@@ -7,3 +7,14 @@ runner.lock.sqlite
 
 # LoRA adapter weights saved by the trainer
 adapter_model.safetensors
+
+# LaTeX build intermediates for the report
+/report/*.aux
+/report/*.fdb_latexmk
+/report/*.fls
+/report/*.log
+/report/*.out
+/report/*.synctex.gz
+/report/*.toc
+/report/*.bbl
+/report/*.blg

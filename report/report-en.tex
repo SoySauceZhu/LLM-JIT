@@ -19,7 +19,11 @@
 \maketitle
 
 \begin{abstract}
-LLMs support a wide range of tasks, but invoking them for every request can be costly, especially when similar, simple requests recur and require fast responses. A service can use knowledge distillation to train a lightweight classifier on the LLM’s historic predictions and substitute the teacher LLM. Waiting for more labels may improve that model, but leaves fewer requests on which to recover its training cost. We study the trade-off on mortgage complaints (CFPB) and news classification (AG News) tasks, focusing on classification quality, student-teacher agreement and cumulative costs. On 2,024 temporally held-out mortgage complaints, a gated embedding classifier handled 82.31\% of requests locally and scored 0.69 percentage points below DeepSeek in accuracy. It needed only 25 further requests to recover its fixed cost at held-out serving rates, but it requires 9,000 valid labels to tain before releasing. On AG News, a gated LoRA student trained on 100 labels broke even by requests 305–315 across three replay orders. Over the first 5,000 requests it reduced modeled cost by 59.0\% at an accuracy gap of 0.06 percentage points. The two cases illustrate both training timing and remaining traffic volume should be considered when adpating a student.
+LLM supports a wide range of tasks, but invoking them for every request can be costly, especially when similar, simple requests recur and require fast responses.
+An online service can use knowledge distillation to train a lightweight classifier on the LLM’s historic predictions and substitute the teacher LLM.
+Waiting for more teacher labels may improve a local classifier, but it leaves fewer requests over which to recover the cost of training. 
+To study the trade-off, we fit logistic regression on a frozen embedding and fine-tune small language models with LoRA on CFPB and AG News tasks. At inference time, the student estimates logits-based confidence and route the low-confidence predictions to the teacher. On CFPB mortgage complaints, the gated embedding classifier handled 82.31\% of requests, achieving an accuracy 0.69 percentage below DeepSeek teacher. On the 5,000 AG News requests, gated DistilBERT reduced modeled compute cost by 59.0\% relative to using Gemini throughout, with 0.06 percentage loss of accuracy. 
+In general, distillation pays off when enough requests remain after training for the savings per request to cover the upfront cost.
 \end{abstract}
 
 \section{Introduction}
