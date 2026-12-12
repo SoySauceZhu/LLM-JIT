@@ -22,15 +22,22 @@
 LLM supports a wide range of tasks, but invoking them for every request can be costly, especially when similar, simple requests recur and require fast responses.
 An online service can use knowledge distillation to train a lightweight classifier on the LLM’s historic predictions and substitute the teacher LLM.
 Waiting for more teacher labels may improve a local classifier, but it leaves fewer requests over which to recover the cost of training. 
-To study the trade-off, we fit logistic regression on a frozen embedding and fine-tune small language models with LoRA on CFPB and AG News tasks. At inference time, the student estimates logits-based confidence and route the low-confidence predictions to the teacher. On CFPB mortgage complaints, the gated embedding classifier handled 82.31\% of requests, achieving an accuracy 0.69 percentage below DeepSeek teacher. On the 5,000 AG News requests, gated DistilBERT reduced modeled compute cost by 59.0\% relative to using Gemini throughout, with 0.06 percentage loss of accuracy. 
+To study the trade-off, we fit logistic regression on a frozen embedding and fine-tune small language models with LoRA on CFPB and AG News tasks. At inference time, the student estimates logits-based confidence and route the low-confidence predictions to the teacher. On CFPB mortgage complaints, a gated embedding classifier trained on 9000 labels achieves an accuracy of 78.75\%, only 0.69 percentage points below DeepSeek teacher. On the 5,000 AG News requests, gated DistilBERT reduced computing cost by 70.8\% relative to using Gemini throughout, with accuracy of 90.44\% versus Gemini's 90.38\%.
 In general, distillation pays off when enough requests remain after training for the savings per request to cover the upfront cost.
 \end{abstract}
 
 \section{Introduction}
 
-One borrower disputes a charge at closing. Another asks a servicer to correct a payment record. The narratives differ, but a complaint routing service applies the same five-classification rule to each. A general LLM is capable of doing this work with pretrained knowledge. Each call also leaves behind a sample of input text and the output label, from which a smaller classifier can learn the behaviour of teacher LLM and handle upcoming requests with lower cost and lower latency. 
+An LLM is capable to solve complicated task with pretrained knowledge, such as interpreting a mortgage complaint and assigning it to the appropriate category. Running a large model for every incoming request, however, can consume substantial GPU time and introduce latency, especially when the task is simple and recurring.
 
-Consider two teams evaluating the same classifier. One already has 9,000 labeled complaints and expects another 5,000. The other is starting from scratch and expects 5,000 complaints in total. A favorable estimate of cost per prediction could lead the first team to train and leave the second with a model it would never activate. This is the deployment decision we call just-in-time distillation. Here, distillation uses the teacher’s predicted class as a training label. We study a known, recurring task and compare policies that train after a preset number of labels. 
+In \href{https://docs.oracle.com/en/java/javase/16/vm/java-virtual-machine-technology-overview.html}{Java HotSpot}, the just-in-time (JIT) compiler uses runtime profiles to identify frequently executed code. Optimizing that code takes CPU time upfront, but the time saved over many later executions can outweigh the cost of compilation.
+
+The same principle applies to recurring LLM tasks. Whether a borrower disputes a closing fee or reports an uncredited payment, a service that processes CFPB mortgage complaints applies the same five-way classification rule. Each LLM call pairs a complaint narrative with a predicted category, creating a training example for a smaller classifier. Once trained, the student can handle some later requests locally, reducing inference costs and potentially shortening response times.
+
+
+The timing to start training is crucial. With fewer training labels, the student may make more mistakes or defer more often to the teacher. Waiting for more labels can improve accuracy, but leaves fewer requests to repay the cost of training. Suppose 5,000 requests remain. A service with the required 9,000 labels can train immediately. A service starting from scratch will finish the workload before it has enough labels to train.
+
+We study this trade-off on CFPB mortgage complaints and AG News articles. On both tasks, we train embedding-based logistic regression and LoRA students with different numbers of teacher-labeled examples and measure their standalone accuracy. We then examine how sending uncertain cases back to the teacher changes accuracy and call volume. Finally, we use GPU time and equivalent pricing to estimate how many requests are needed for serving savings to cover training and deployment costs.
 
 We proposed three questions concerning the decision to activate learning and deployment:
 \begin{enumerate}
@@ -46,11 +53,33 @@ Ram\'irez et al.\ \citep{cache} train a local classifier on prior LLM responses 
 
 Pecher et al.\ \citep{pecher} measure how many labeled examples a specialized classifier needs to match a general model. That performance threshold varies across tasks and training runs. A student can also contribute before it reaches such a threshold: Jitkrittum et al.\ \citep{defer} show that deferring a prediction depends on the downstream model's expected improvement and the incremental inference cost. We therefore track the label budget needed to learn a useful classifier separately from the number of subsequent requests needed for financial payback. Selective fallback connects these quantities by changing both the student's effective quality and the savings per request.
 
-\section{Policy and cost model}
+\section{Method and cost model}
+\label{sec:method}
 
-A policy specifies a student, size of valid teacher labels \(n\) as training data, and a confidence threshold \(\tau\). Until switch, the teacher handles every request. We either fit multinomial logistic regression (LR) on frozen text embeddings or adapt a small language model with low-rank updates (LoRA) \citep{lora}. After switch, the student predicts first. A score below \(\tau\) triggers a teacher call, whose answer becomes the final prediction. Such a request incurs both student and teacher costs.
+\paragraph{Collect teacher supervision.}
+We study a predefined classification task with input text \(x\) and a finite label set \(\mathcal{Y}\). The teacher \(T\) initially serves incoming requests, producing class labels and a record of token usage. After reserving any calibration examples, the first \(n\) eligible, valid teacher answers form \(\mathcal{D}_n=\{(x_j,y_j^T)\}_{j=1}^{n}\). The teacher's predicted class supplies the training target; dataset reference labels are used for evaluation and validation-based policy selection. Each candidate policy specifies a student family, a fitting budget \(n\), and a confidence cutoff \(\tau\). The main policies train once at a preset budget. CFPB learning-curve checkpoints are fitted independently from the same pretrained initialization on nested historical prefixes.
 
-Let \(a\) be the number of requests processed before switch and \(H\) the total traffic horizon. Held-out calibration examples and invalid labels can make \(a\) larger than \(n\). Let \(t_i\) be the teacher cost of request \(i\), \(u_i\) its local serving cost, \(q_i\) the indicator of fallback, and \(F\) the fixed cost of preparing, training, validating, and loading the student. If the service ends before a switch, it pays only for teacher calls. For a policy that does switch, the cold-start cost is
+\paragraph{Fit the student.}
+The embedding student computes a frozen representation \(\phi(x)\) and fits multinomial logistic regression, with class probabilities \(p_S(\cdot\mid x)=\operatorname{softmax}(W\phi(x)+b)\). Only \(W\) and \(b\) are learned, using regularized cross-entropy on teacher labels. The LoRA student keeps pretrained weights frozen and learns low-rank updates \(W'=W_0+(\alpha/r)BA\) in attention query and value projections \citep{lora}. CFPB's generative students use the native chat template and completion-only cross-entropy: the target is the teacher's label followed by the end-of-turn token, while prompt and padding tokens are masked. AG News uses a DistilBERT classifier with four-class cross-entropy, updating the LoRA parameters and classifier head. Its head-only baseline updates the classifier while keeping the encoder frozen.
+
+\paragraph{Route by confidence.}
+Once the student is ready, it predicts before any fallback call. Discriminative students gate on their largest class probability. For CFPB generative students, a separate forward pass takes the first-answer-token logits for A--E, applies softmax over those five logits, and uses the largest resulting probability as confidence \(c_S(x)\). The returned student answer remains its strictly parsed generation. For post-activation request \(i\), routing is
+\begin{equation}
+q_i=\mathbf{1}\{c_S(x_i)<\tau\},\qquad
+\hat y_i=
+\begin{cases}
+T(x_i), & q_i=1,\\
+S(x_i), & q_i=0.
+\end{cases}
+\label{eq:routing}
+\end{equation}
+Equality retains the student answer. In CFPB, an invalid final student output counts as an error unless the confidence gate routes it to the teacher; invalidity alone does not trigger fallback. Setting fallback off retains every post-activation student answer. A fallback request incurs both student inference and teacher costs.
+
+\paragraph{Select and freeze the gate.}
+We compare confidence cutoffs on validation data and fix the deployment choice before held-out student evaluation. CFPB selects operating points using validation quality and modeled cost, with the criteria specified below. AG News selects the cutoff with greatest student coverage on 100 gate-validation articles, subject to accepting at least 30 and matching the teacher on at least 95\% of accepted articles. Coverage is the share retained by the student. This agreement constraint concerns the accepted validation subset; full-stream accuracy is scored against dataset labels.
+
+\paragraph{Account for deployment and serving.}
+Let \(a\) be the number of requests processed before switch and \(H\) the total traffic horizon. Held-out calibration examples and invalid labels can make \(a\) larger than \(n\). Let \(t_i\) be the teacher cost of request \(i\), \(u_i\) its local serving cost, and \(F\) the fixed cost of preparing, training, validating, and loading the student. Before activation, all requests use the teacher. If the service ends before a switch, it pays only for teacher calls. For a policy that does switch, the cold-start cost is
 \begin{equation}
  C_{\mathrm{policy}}(H)=
  \sum_{i=1}^{a}t_i + F +
@@ -58,7 +87,10 @@ Let \(a\) be the number of requests processed before switch and \(H\) the total 
  \qquad H>a.
  \label{eq:cost}
 \end{equation}
-Teacher-only service costs $\sum_{i=1}^{H}t_i$, serving as a baseline. Given sufficient historical labels, the service can continue using the teacher or train a student on those labels. The cost of collecting data has already been incurred, so we compare the two polices using cost happens in the future. If $s>0$ is the mean saving per future request including fallback, payback requires $\lceil F/s\rceil$ additional requests. For a replay we also report the first request after which cumulative cost stays below the baseline through the observed horizon.
+Teacher-only service costs $\sum_{i=1}^{H}t_i$. API costs use each request's recorded input and output token counts; local costs use occupied GPU time times the hourly rate. The gated Gemma serving cost includes its additional confidence forward pass. In CFPB, fallback replays the archived teacher answer for the same request, and future costs use held-out per-request serving and fallback rates. The cost of training other research candidates and repeating test measurements is excluded from a single deployment's bill.
+
+\paragraph{Measure payback and error cost.}
+If historical labels are already available, their collection cost is sunk. We compare future service costs, charging \(F\) once. For positive mean savings \(s=\operatorname{mean}_i(t_i-u_i-q_it_i)\), estimated on held-out requests, the projected payback is \(\lceil F/s\rceil\) future requests; nonpositive savings provide no finite payback under this model. Where a cumulative replay is available, observed payback is the first request after which policy cost stays below teacher-only cost through the horizon. To price classification errors, we subtract \(\lambda(E_{\mathrm{policy}}-E_T)\) from compute savings, where \(E\) is the observed or projected error count against dataset labels and \(\lambda\) is the assumed loss per error.
 
 \section{Experimental setup}
 
@@ -67,11 +99,16 @@ We use 12,196 public 2024 mortgage complaint narratives from the U.S.\ Consumer 
 
 The 9,159 January--September complaints yielded 9,155 valid labels. We independently fit each student to the earliest 100, 200, and 500 valid labels and to successive 1,000-label prefixes through 9,000. October's 1,013 complaints provide the learning curves and threshold-selection data. The 2,024 November--December complaints evaluate fixed policies on later traffic. The deployment candidates use BGE-small embeddings with LR or Gemma~3 270M with LoRA. Qwen3 0.6B with LoRA provides an additional standalone quality comparison. The original held-out evaluation froze two BGE thresholds and a 1,000-label Gemma policy; a subsequent evaluation tested the 9,000-label Gemma model with a threshold selected on October data.
 
+The original selection used a validation macro-F1 floor of 0.6633, the teacher's score minus 0.02. Subject to that floor, BGE at 0.60 minimized modeled cost and Gemma with 1,000 labels at 0.96 maximized accuracy, breaking ties by cost. BGE at 0.68 provided an additional quality--cost operating point. For the supplemental 9,000-label Gemma evaluation, threshold 0.92 maximized October accuracy, again breaking ties by cost.
+
 \paragraph{News classification.}
-AG News assigns a headline and description to World, Sports, Business, or Science/Technology \citep{agnews}. Gemini 3.5 Flash labels the stream. We compare frozen MiniLM embeddings with LR against DistilBERT with LoRA. In the 5,000-article evaluation, we reserve the first 200 teacher labels and fit each student on the next 100 or 500. On 100 gate-validation articles, we select the threshold with greatest coverage among those accepting at least 30 examples and reaching at least 95\% teacher agreement on accepted examples. With 100 fitting labels, service can switch on request 301. Standalone learning curves use 1,000 official test articles. End-to-end accuracy compares the final predictions with the dataset labels for all 5,000 requests.
+AG News assigns a headline and description to World, Sports, Business, or Science/Technology \citep{agnews}. Gemini 3.5 Flash labels the stream. We compare frozen MiniLM embeddings with LR against DistilBERT with LoRA. Standalone learning curves use three shuffled training-arrival orders, generated with request-order seeds 11, 22, and 33, and score each fitted student on the same 1,000 official test articles. We report the mean and min--max range across those orders. All other AG News policy and cost comparisons use the fixed request order generated with seed 11 \citep{agresults}. The 5,000-article comparison also includes a gated DistilBERT baseline that trains only the classifier head. The LoRA policy reserves the first 200 teacher labels and fits on the next 100, allowing service to switch on request 301. Its gate follows Section~\ref{sec:method}. End-to-end accuracy compares the final predictions with the dataset labels for all 5,000 requests.
+
+\paragraph{Training and input processing.}
+Both embedding encoders produce 384-dimensional vectors. CFPB uses frozen BGE-small-en-v1.5 with L2-regularized LR (\(C=10\), L-BFGS, no class weighting). Full narratives are divided into 510-content-token chunks; normalized CLS vectors are weighted by chunk length, summed, and normalized again. CFPB generative inputs retain the first 2,000 and final 1,000 tokens when longer than 3,000, using a shared SmolLM2-135M-Instruct tokenizer for this clipping rule. Gemma and Qwen use rank 8, \(\alpha=16\), dropout 0.05, three epochs, AdamW at \(2\times10^{-4}\), zero weight decay, effective batch size 8, and training seed 42. AG News freezes MiniLM-L6-v2 for LR; DistilBERT LoRA uses rank 8 on query and value projections plus the classifier head, six epochs, AdamW at \(10^{-3}\), and batch size 8 \citep{agresults}.
 
 \paragraph{Metrics and prices.}
-Teacher agreement is the fraction of all requests whose final prediction matches a valid DeepSeek label. Invalid outputs do not match. For CFPB we also report macro-F1, the unweighted mean of the five class F1 scores. 
+Teacher agreement is the fraction of all requests whose final prediction matches a valid DeepSeek label. Invalid outputs do not match and count as incorrect for accuracy. For CFPB we also report macro-F1, the unweighted mean of the five class F1 scores. Paired 95\% bootstrap intervals resample the same test complaints for both policies, using 2,000 replicates and seed 42. CFPB serving is timed at batch size 1 with CUDA synchronization, using FP32 Gemma and FP16 BGE. Gemma uses greedy decoding with at most 16 new tokens per attempt and two attempts per request. Three repetitions supply mean serving time; the first repetition supplies the reported quality metrics.
 
 CFPB costs use measured Quadro RTX 6000 time at \$0.50 per hour and recorded teacher usage at \$0.15 per million input tokens and \$0.60 per million output tokens. The main scenario assumes full GPU utilization and uncached input. AG News uses active A10 time at \$1 per hour and prices Gemini input and output at \$1.50 and \$9.00 per million tokens. Dollar amounts are modeled compute costs under the respective experimental prices.
 
@@ -90,6 +127,8 @@ On the same October complaints, the first 100 training labels gave BGE + LR 61.0
 The metrics diverged even late in training (Figure~\ref{fig:learning}). From 8,000 to 9,000 labels Gemma's agreement rose from 83.51\% to 84.30\%, while accuracy fell from 74.83\% to 74.53\% and macro-F1 from 0.6393 to 0.6274. Qwen reached the highest accuracy at 8,000 labels (77.10\%) and its best macro-F1 at 7,000 (0.6567). All standalone CFPB students fell short of the 0.6633 validation target. On AG News, DistilBERT LoRA outscored MiniLM + LR at every measured budget from 50 to 1,000 labels. We next ask how much quality a fixed student can recover by deferring uncertain cases.
 
 \subsection{RQ2. How much fallback policy contributes?}
+
+\paragraph{CFPB.}
 
 \begin{figure}[H]
 \centering
@@ -131,23 +170,27 @@ At fixed BGE weights, raising the cutoff from 0.60 to 0.68 spent 117 additional 
 
 Figure~\ref{fig:corrections} explains the reversal in model ranking. Gemma started 22 correct answers behind BGE. Fallback fixed 150 errors and introduced 59 for Gemma (net +91), compared with 92 fixes and 39 new errors for BGE (net +53). Gemma finished 16 answers ahead and used 712 teacher calls to BGE's 358. Its two-answer lead over DeepSeek is small relative to the test set.
 
+\paragraph{AG News.}
+Table~\ref{tab:ag} compares Gemini-only service with two gated DistilBERT students \citep{agresults}. The LoRA student uses 100 fitting labels and activates after 300 Gemini requests, with a confidence cutoff of 0.85. Low-confidence predictions return to Gemini. The head-only baseline adapts the classifier head while keeping the encoder frozen.
+
 \begin{table}[H]
-\caption{AG News results for the first 5,000 requests, including the initial 300 Gemini calls. Values are the means reported in the project presentation. Each student uses 100 fitting labels. The dash marks an unreported call count.}
+\caption{AG News results over 5,000 requests with fixed request-order seed 11 \citep{agresults}, p.~10. Costs include teacher calls, training, and serving; calls include the initial label collection. Fallback applies after activation. A dash marks an inapplicable gate.}
 \centering\small
 \begin{tabular}{@{}llrrr@{}}
 \toprule
-Model & Routing policy & Acc. (\%) & Teacher calls & Cost (USD)\\
+Model / policy & Fallback & Acc. (\%) & Teacher calls & Cost (USD)\\
 \midrule
 Gemini only & --- & 90.38 & 5,000 & 1.180\\
-MiniLM + LR & 0.95 / 0.85 / 0.85 & 89.91 & --- & 0.531\\
-DistilBERT LoRA & Off & 87.06 & 300 & 0.095\\
-DistilBERT LoRA & 0.85 / 0.98 / 0.95 & 90.32 & 1,951 & 0.484\\
+DistilBERT LoRA ($n=100$) & On & 90.44 & 1,374 & 0.345\\
+DistilBERT head only & On & 89.88 & 1,700 & 0.417\\
 \bottomrule
 \end{tabular}
 \label{tab:ag}
 \end{table}
 
-Gemini handled the first 300 articles under both LoRA policies. Over 5,000 requests, enabling fallback used 1,651 additional teacher calls on average and raised accuracy by 3.26 percentage points (Table~\ref{tab:ag}). The 95\% agreement criterion applied only to accepted gate-validation articles. The presentation reports accuracy for the full stream.
+Gated LoRA achieved 90.44\% accuracy at a total cost of \$0.345, compared with 90.38\% and \$1.180 for Gemini-only service. It saved \$0.835, or 70.8\%, and used 1,374 teacher calls. After the initial 300 calls, 1,074 of the remaining 4,700 requests fell back to Gemini, leaving 77.15\% of post-activation requests to the student. Its 0.06-percentage-point accuracy lead amounts to three additional correct predictions.
+
+The gated head-only student reached 89.88\% accuracy at \$0.417 with 1,700 teacher calls. Gated LoRA therefore scored 0.56 percentage points higher while using 326 fewer teacher calls and costing \$0.072 less. Accuracy uses AG News labels for all 5,000 requests; the 95\% teacher-agreement criterion applies only to accepted gate-validation articles.
 
 \subsection{RQ3. When do savings cover training and classification errors?}
 
@@ -164,8 +207,8 @@ At 9,000 available labels, a service can train either student immediately. We pr
 \paragraph{Pricing an error.}
 Let $\Delta E$ be the projected number of additional errors relative to DeepSeek. For a loss of $\lambda$ dollars per error, net benefit equals compute savings minus $\lambda\Delta E$. At 5,000 requests BGE saved \$0.622 and added an estimated 34.6 errors, putting its crossover near \$0.018 per error. Gemma's compute bill was \$0.213 higher at this horizon. Its test accuracy advantage amounts to just two predictions, so the upward slope for Gemma in Figure~\ref{fig:cost}C--D is sensitive to sampling variation.
 
-\paragraph{Cultimative cost from first request.}
-The AG News replay charged for all 300 initial Gemini calls. Counting from the first request, gated LoRA with 100 fitting labels had recovered its costs by request 315. With 500 fitting labels, it had recovered its costs by request 730. At 5,000 total articles the earlier policy saved \$0.696 (59.0\%) at an accuracy gap of 0.06 points (Table~\ref{tab:ag}). For CFPB, four invalid historical outputs delayed the 9,000th label to request 9,004. A cold start with only 5,000 total complaints cost \$0.763 under either BGE 0.68 or DeepSeek. At 10,000 total complaints BGE could handle only the final 996 through its gate. Projected costs were \$1.406 versus \$1.524, a 7.7\% saving.
+\paragraph{Cumulative cost from the first request.}
+The AG News replay charged for all 300 initial Gemini calls, training, and subsequent serving. Over 5,000 total articles, gated LoRA cost \$0.345 versus \$1.180 for Gemini-only service, leaving \$0.835 in savings after these upfront costs (Table~\ref{tab:ag}). For CFPB, four invalid historical outputs delayed the 9,000th label to request 9,004. A cold start with only 5,000 total complaints cost \$0.763 under either BGE 0.68 or DeepSeek. At 10,000 total complaints BGE could handle only the final 996 through its gate. Projected costs were \$1.406 versus \$1.524, a 7.7\% saving.
 
 \section{Discussion and limitations}
 
@@ -177,12 +220,12 @@ A prospective controller must choose whether to train, wait, or keep calling the
 
 \section{Conclusion}
 
-Repeated classification tasks completed by teacher can support training a student classifier capable of handle considerable portion of requests. However, decision on whether to deploy such a pipeline depends on how much history the student needs, what it saves per request after fallback, and how many requests remain. On CFPB, fallback plicy reversed the ranking of the two 9,000-label students at different call volumes. On AG News, gated LoRA recovered 3.26 accuracy points, paying back the early investment within a short replay. In real world, if the workload ends after 5,000 requests and a satisfying student requires 9,000 labels to train, the deployment decision is clear: even a payback period of just 25 additional requests cannot justify training the student for this workload.
+Repeated classification tasks completed by teacher can support training a student classifier capable of handle considerable portion of requests. However, decision on whether to deploy such a pipeline depends on how much history the student needs, what it saves per request after fallback, and how many requests remain. On CFPB, fallback plicy reversed the ranking of the two 9,000-label students at different call volumes. On AG News, gated LoRA reduced total compute cost by 70.8\% while achieving 90.44\% accuracy, close to Gemini's 90.38\%. In real world, if the workload ends after 5,000 requests and a satisfying student requires 9,000 labels to train, the deployment decision is clear: even a payback period of just 25 additional requests cannot justify training the student for this workload.
 
 
 \begingroup
 \small
-\begin{thebibliography}{7}
+\begin{thebibliography}{8}
 \bibitem{cache} G. Ram\'irez, M. Lindemann, A. Birch, and I. Titov.
 \href{https://aclanthology.org/2024.findings-acl.704/}{Cache \& Distil: Optimising API Calls to Large Language Models}. Findings of ACL, 2024.
 \bibitem{ocl} L. Nie, Z. Ding, E. Hu, C. Jermaine, and S. Chaudhuri.
@@ -198,6 +241,8 @@ Repeated classification tasks completed by teacher can support training a studen
 \href{https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/}{public narrative archive}.
 \bibitem{agnews} X. Zhang, J. Zhao, and Y. LeCun.
 \href{https://proceedings.neurips.cc/paper_files/paper/2015/file/250cf8b51c773f3f8dc8b4be867a9a02-Paper.pdf}{Character-level Convolutional Networks for Text Classification}. NeurIPS, 2015.
+\bibitem{agresults} Y. Jin and M. Zhu.
+\emph{Just-in-time compilation for text classification}. CS269 final project presentation, pp.~3--10, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}
